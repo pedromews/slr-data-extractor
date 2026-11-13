@@ -21,17 +21,23 @@ def digest(path):
 
 
 def consolidate(field_name, results):
-    """Remove identical value/evidence objects only; retain batch provenance."""
-    values, seen, provenance = [], {}, []
+    """Group identical value text and keep distinct evidence and contributing batches."""
+    by_text, evidence_seen, batches_by_text = {}, {}, {}
     for batch, result in results:
         for value in result.values:
-            obj = value.model_dump()
-            key = json.dumps(obj, sort_keys=True, ensure_ascii=False)
-            if key not in seen:
-                seen[key] = len(values)
-                values.append(obj)
-                provenance.append([])
-            provenance[seen[key]].append(batch)
+            text = value.value
+            if text not in by_text:
+                by_text[text] = {'value': text, 'evidence': []}
+                evidence_seen[text] = set()
+                batches_by_text[text] = {}
+            batches_by_text[text][batch] = None
+            for evidence in value.evidence:
+                key = evidence.model_dump_json()
+                if key not in evidence_seen[text]:
+                    evidence_seen[text].add(key)
+                    by_text[text]['evidence'].append(evidence.model_dump())
+    values = list(by_text.values())
+    provenance = [list(batches) for batches in batches_by_text.values()]
     field = FieldExtraction.model_validate({
         'field_name': field_name, 'status': 'extracted' if values else 'not_found_in_context',
         'values': values, 'notes': '\n'.join(

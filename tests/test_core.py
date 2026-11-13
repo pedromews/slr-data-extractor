@@ -1,6 +1,6 @@
 import unittest
 
-from slr_data_extraction.chunking import Chunk, PageText, build_chunks, rank_chunks
+from slr_data_extraction.chunking import PageText, build_chunks
 from slr_data_extraction.definitions.result_definition import Evidence, ExtractedValue, FieldExtraction
 
 
@@ -71,6 +71,21 @@ class CoreTests(unittest.TestCase):
     def test_empty_input(self):
         self.assertEqual(build_chunks([], max_chars=100, overlap_chars=10), [])
 
+    def test_bibliography_exclusion_preserves_article_and_appendix_text(self):
+        pages = [
+            PageText(1, 'Conclusion. References', (
+                {'start': 0, 'end': 12, 'section': 'Conclusion'},
+                {'start': 12, 'end': 22, 'section': 'VI. References'},
+            )),
+            PageText(2, 'Citation. Appendix.', (
+                {'start': 0, 'end': 10, 'section': 'VI. References'},
+                {'start': 10, 'end': 19, 'section': 'Appendix'},
+            )),
+        ]
+        chunks = build_chunks(pages, max_chars=100, overlap_chars=0)
+        self.assertEqual([(c.section, c.text) for c in chunks],
+                         [('Conclusion', 'Conclusion.'), ('Appendix', 'Appendix.')])
+
     def test_invalid_chunking_parameters(self):
         for maximum, overlap in [(0, 0), (10, -1), (10, 10)]:
             with self.subTest(maximum=maximum, overlap=overlap):
@@ -82,17 +97,6 @@ class CoreTests(unittest.TestCase):
         chunks = build_chunks(pages, max_chars=10, overlap_chars=3)
         self.assertEqual(chunks, build_chunks(pages, max_chars=10, overlap_chars=3))
         self.assertEqual(len({c.chunk_id for c in chunks}), len(chunks))
-
-    def test_retrieval_prefers_matching_chunk(self):
-        unrelated = Chunk("c1", 1, 1, "unrelated text")
-        partial = Chunk("c2", 2, 2, "gender representation")
-        relevant = Chunk("c3", 3, 3, "gender bias fairness")
-        self.assertEqual(rank_chunks([unrelated, partial, relevant], ["gender bias"], top_k=1),
-                         [relevant])
-
-    def test_retrieval_ties_preserve_input_order(self):
-        chunks = [Chunk("c1", 1, 1, "gender bias"), Chunk("c2", 2, 2, "gender bias")]
-        self.assertEqual(rank_chunks(chunks, ["gender bias"], top_k=2), chunks)
 
     def test_absence_and_values_are_mutually_exclusive(self):
         value = ExtractedValue(

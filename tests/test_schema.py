@@ -18,14 +18,14 @@ class SchemaTests(unittest.TestCase):
     def setUp(self):
         self.raw = {'schema_id': 'fixture', 'schema_version': '1', 'title': 'Test review',
                     'fields': [{'name': 'finding', 'definition': 'Reported finding',
-                                'retrieval_terms': ['finding']}]}
+                                'keywords': ['finding']}]}
 
     def test_invalid_schemas(self):
         cases = []
         duplicate = copy.deepcopy(self.raw); duplicate['fields'] *= 2; cases.append(duplicate)
         unknown = copy.deepcopy(self.raw); unknown['relations'] = []; cases.append(unknown)
         blank = copy.deepcopy(self.raw); blank['fields'][0]['definition'] = ' '; cases.append(blank)
-        empty = copy.deepcopy(self.raw); empty['fields'][0]['retrieval_terms'] = []; cases.append(empty)
+        empty = copy.deepcopy(self.raw); empty['fields'][0]['keywords'] = []; cases.append(empty)
         for name in ['rules', 'qualifiers', 'unit_of_extraction']:
             removed = copy.deepcopy(self.raw)
             removed['fields'][0][name] = [] if name == 'rules' else {}
@@ -91,8 +91,7 @@ class SchemaTests(unittest.TestCase):
             schema = json.loads((ROOT / 'config/gender_and_beyond_schema.json').read_text())
             expected_names = [field['name'] for field in schema['fields']]
             self.assertEqual(len(list(run.glob('*.request.json'))), len(expected_names))
-            selection = json.loads((run / 'retrieval.json').read_text())
-            self.assertEqual([item['field'] for item in selection], expected_names)
+            self.assertEqual(manifest['context_policy'], 'all chunks in document order')
             self.assertTrue((run / 'source/pipeline.py').exists())
             source_root = ROOT / 'src/slr_data_extraction'
             expected = {p.relative_to(source_root) for p in source_root.rglob('*.py')}

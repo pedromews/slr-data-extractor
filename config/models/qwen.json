@@ -11,7 +11,6 @@
   "max_tokens": 2048,
   "max_chars": 2500,
   "overlap_chars": 250,
-  "top_k": 6,
   "top_p": 1.0,
   "frequency_penalty": 0.0,
   "presence_penalty": 0.0,

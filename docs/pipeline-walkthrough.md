@@ -8,11 +8,8 @@ This guide describes the implementation used in the P1 pilot. Code paths are rel
 flowchart TD
     PDF[Primary-study PDF] --> Parser[PDF parser: text, physical pages, section spans]
     Parser --> Chunks[Chunks: section boundaries, character limit, overlap]
-    Chunks --> Choice{Context strategy}
-    Choice --> Ranking[Lexical or BM25 ranking: top chunks per field]
-    Choice --> Batches[Full article: all chunks in fixed batches]
-    Ranking --> Catalog[Evidence catalog: IDs mapped to source segments]
-    Batches --> Catalog
+    Chunks --> Batches[Article chunks outside bibliography sections, in fixed batches]
+    Batches --> Catalog[Evidence catalog: IDs mapped to source segments]
     Schema[Researcher-defined review schema] --> Request[Request: instructions, field definition, output schema, passages]
     Catalog --> Request
     Request --> Server[Local vLLM server and model checkpoint]
@@ -29,11 +26,10 @@ There are three different units: a **chunk** is a document/context unit; an **ev
 
 | Component | Input → output | Responsibility and limitation |
 | --- | --- | --- |
-| `config/gender_and_beyond_schema.json` | Research decisions → seven field descriptions | Researchers define `name`, `definition`, `retrieval_terms`. These terms rank chunks in retrieval mode and can optionally be included in the prompt. |
+| `config/gender_and_beyond_schema.json` | Research decisions → eight field descriptions | Researchers define a name, definition, and keywords. Keywords provide hints in the prompt. |
 | `definitions/schema_definition.py` | Schema JSON → validated Pydantic objects | Checks required properties, types, nonempty text and unique field names. Does not establish scientific validity of the definitions. |
 | `parsing/pdf_parser.py` | PDF → article JSON | Uses pypdf; records physical one-based pages, extracted text, warnings, source hash and heuristic section spans. No LLM. PDF extraction can leave broken words/table order and imperfect headings. |
 | `chunking/chunking_creation.py` | Page text/spans → chunks | Cleans whitespace, respects detected section boundaries, preserves page offsets. Current config: max 2,500 characters, overlap 250 within a section. Characters are not tokens. No silent first-pages-only truncation. |
-| `chunking/chunk_selection.py` | Chunks + terms → ranked chunks | Lexical baseline and experimental BM25. Used by ordinary `prepare`; not used to filter final full-article batches. It is not an LLM. |
 | `chunking/evidence_segments.py` | Selected chunks → segment catalog | Heuristic punctuation/page splitting, segments at most 400 characters, stable IDs, source offsets. Model returns IDs; resolver copies quote/page/section/chunk metadata from the catalog. |
 | `chunking/batching.py` | Ordered chunks → groups | Groups using estimated message characters across fields. Frozen plans can be reused. Exact model-token budget is checked separately. |
 | `definitions/result_definition.py` | JSON fields/values/evidence → output objects | Defines the universal final output contract, including value, quotes and locations. A different intermediate contract, `SelectedField`, lives in `evidence_segments.py`. |
@@ -46,7 +42,7 @@ There are three different units: a **chunk** is a document/context unit; an **ev
 | `scripts/serve_pilot.py` | Model config → running vLLM process | Pins model/tokenizer revisions, sets context/dtype/seed, records server command, environment and GPU. Does not extract study data. |
 | `scripts/prepare_full_article.py` | Saved article/config/schema + plan → requests | Current experimental preparation. Retains all chunks. Optional `--schema`/`--config` explicitly replace snapshots; otherwise saved versions are used. No generation. |
 | `scripts/check_batch_tokens.py` | Prepared requests → token approval | Calls `/tokenize`, checks input + reserved output against context limit, records request hashes. No generation. |
-| `scripts/run_batch_field.py` | Approved requests → one field across batches | Current execution path. No automatic retry; resume only pending calls. Consolidates exact value/evidence duplicates, not semantic synonyms. |
+| `scripts/run_batch_field.py` | Approved requests → one field across batches | Current execution path. No automatic retry; resume only pending calls. Merges identical value text and retains distinct evidence. |
 
 Development-only diagnostic scripts were removed after the implementation freeze. Their historical versions remain available in Git at `implementation-freeze-v1.0`. For final experiments, use `scripts/run_article.py` and the procedure in [final-execution.md](final-execution.md).
 

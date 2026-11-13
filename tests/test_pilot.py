@@ -73,11 +73,13 @@ class PilotTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.pipeline.prepare(article)
 
-    def test_late_document_evidence_is_retrieved(self):
+    def test_each_field_receives_all_chunks_in_document_order(self):
         article = {'pages': [{'page': i, 'text': 'unrelated content ' * 150} for i in range(1, 9)]}
         article['pages'].append({'page': 9, 'text': 'gender bias fairness ' * 100})
-        _, prepared = self.pipeline.prepare(article)
-        self.assertEqual(prepared[0]['selected'][0].page_end, 9)
+        chunks, prepared = self.pipeline.prepare(article)
+        self.assertEqual(chunks[-1].page_end, 9)
+        for item in prepared:
+            self.assertEqual(item['selected'], chunks)
 
     def client(self, content, finish='stop', http_status=200):
         def handler(request):

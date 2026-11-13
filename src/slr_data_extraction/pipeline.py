@@ -2,8 +2,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from openai import OpenAI
-from .chunking import PageText, build_chunks, rank_chunks
-from .chunking.chunk_selection import SELECTION_VERSIONS
+from .chunking import PageText, build_chunks
 from .definitions.result_definition import ArticleExtraction
 from .definitions.schema_definition import load_schema, fingerprint
 from .validation.evidence_validation import validate_field
@@ -12,7 +11,7 @@ from .execution.response import separate_content
 from .chunking.evidence_segments import build_catalog, resolve_selection, SelectedField
 
 
-PROMPT_VERSION = '7.3'
+PROMPT_VERSION = '7.4'
 SYSTEM_PROMPT = """You are assisting researchers with data extraction from
 a primary study for a systematic literature review. The review title provides
 context; the field definition determines what belongs in the extraction.
@@ -48,7 +47,7 @@ values=[] when no supported item answers the field definition."""
 USER_PROMPT_TEMPLATE = """For the systematic review {review_title}, extract
 the field {field_name} from the supplied article passages. Its definition is:
 {field_definition}
-{retrieval_terms}
+{keywords}
 Output JSON schema: {output_schema}
 Passages:
 {passages}"""
@@ -59,18 +58,10 @@ class ExtractionPipeline:
         self.review = load_schema(schema_path)
         self.schema = self.review.model_dump()
         self.config = config
-        self.selection_method = config.get("selection_method", "lexical")
-        if self.selection_method not in SELECTION_VERSIONS:
-            raise ValueError("Unknown selection_method")
         self.evidence_mode = 'segment_ids'
         if config.get('evidence_mode', 'segment_ids') != 'segment_ids':
             raise ValueError('Only segment_ids evidence is supported; prepare a new run')
-        self.prompt_version = PROMPT_VERSION + '-' + self.evidence_mode
-        self.include_retrieval_terms = config.get('include_retrieval_terms_in_prompt', False)
-        if not isinstance(self.include_retrieval_terms, bool):
-            raise ValueError('include_retrieval_terms_in_prompt must be a boolean')
-        if self.include_retrieval_terms:
-            self.prompt_version += '-with-terms-control'
+        self.prompt_version = f'{PROMPT_VERSION}-{self.evidence_mode}-with-keywords'
         if config.get('field_prompt_style', 'instruction') != 'instruction':
             raise ValueError('field_prompt_style must be instruction for prompt 7.0; prepare a new run')
         self.enable_thinking = config.get('enable_thinking', False)
@@ -91,8 +82,7 @@ class ExtractionPipeline:
             review_title=json.dumps(self.review.title, ensure_ascii=False),
             field_name=json.dumps(definition.name),
             field_definition=definition.definition,
-            retrieval_terms=('Retrieval terms: ' + json.dumps(definition.retrieval_terms, ensure_ascii=False)
-                             if self.include_retrieval_terms else ''),
+            keywords='Keywords: ' + json.dumps(definition.keywords, ensure_ascii=False),
             output_schema=json.dumps(output_schema),
             passages='\n\n'.join(passages))
         request = dict(model=self.model_id,
@@ -123,10 +113,8 @@ class ExtractionPipeline:
                               max_chars=self.config['max_chars'], overlap_chars=self.config['overlap_chars'])
         prepared = []
         for field in self.review.fields:
-            selected = rank_chunks(chunks, field.retrieval_terms, self.config['top_k'],
-                                   method=self.selection_method)
-            prepared.append({'field': field, 'selected': selected,
-                             'request': self._request(field, selected, pages)})
+            prepared.append({'field': field, 'selected': chunks,
+                             'request': self._request(field, chunks, pages)})
         return chunks, prepared
 
     def extract(self, prepared, pages, audit):

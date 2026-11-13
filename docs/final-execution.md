@@ -1,15 +1,15 @@
 # Official extraction procedure
 
-The official full-article entry point is `scripts/run_article.py`. The older `execution.cli` remains a retrieval-based pilot entry point and is used by the official runner only with `--prepare-only` to parse and snapshot the source. Do not use its direct generation mode for final experiments.
+The official full-article entry point is `scripts/run_article.py`. The older `execution.cli` remains a pilot entry point and is used by the official runner only with `--prepare-only` to parse and snapshot the source. Do not use its direct generation mode for final experiments.
 
 ## Selected configuration
 
-- Prompt 7.3, instruction template, retrieval terms included in the prompt.
-- Schema 4.6 (specialist revisions must receive a new version before final evaluation).
+- Prompt 7.4, instruction template, keywords included in the prompt.
+- Schema 4.7 (specialist revisions must receive a new version before final evaluation).
 - Qwen/Qwen3-14B-AWQ, revision 31c69efc29464b6bb0aee1398b5a7b50a99340c3.
 - vLLM 0.11.0; server environment used during comparison: transformers 4.57.6, tokenizers 0.22.2. The live client/server package snapshots and launch command are archived in `config/environments/tupi1-2026-11-07/`.
 - Thinking enabled, unconstrained generation, 4,096 output tokens including reasoning, 8,192 context tokens.
-- One chunk per field per call, all chunks in document order, including references. No retrieval filtering in generation.
+- One chunk per field per call, all chunks in document order after excluding annotated bibliography sections.
 - No automatic retry, output repair, semantic deduplication, or LLM reviewer.
 
 The model revision is a declared server launch parameter; `/models` alone cannot prove the loaded weights revision. Preserve the server launch log and dependency inventory.
@@ -20,17 +20,19 @@ From the repository root, with the local Qwen server ready:
 
 ```bash
 PYTHONPATH=src "$SCRATCH/slr-client-venv/bin/python" scripts/run_article.py \
-  --input data/papers/P1-bias-free-and-auto-evolving-generative-ai-design-principles-architectures-and-reinforcement-integration.json \
+  --input data/papers/A1-bias-free-and-auto-evolving-generative-ai-design-principles-architectures-and-reinforcement-integration.json \
   --run-dir runs/pilot-p1-official-thinking-001
 ```
 
-PDF input is also accepted; add `--study-id P1`. The default schema and config are `config/gender_and_beyond_schema.json` and `config/models/qwen3-14b-awq-final.json`.
+PDF input is also accepted; add `--study-id A1`. The default schema and config are `config/gender_and_beyond_schema.json` and `config/models/qwen3-14b-awq-final.json`.
 
 The runner first prepares every request and checks the whole matrix with the server tokenizer. Any context overflow stops generation. It does not silently truncate or change chunk grouping. `--prepare-only` stops after token approval.
 
+Schema 4.7 renames the prompt hints to keywords. Use a new run directory and repeat token approval for prompt 7.4. Chunking version 3 excludes annotated bibliography sections. Reprepare source chunks before applying a batch plan.
+
 ## Short PCAD confirmation before freezing
 
-Run the P1 command above with `--field bias_types --batch 2` and a new run directory, e.g. `runs/smoke-p1-official-thinking-bias2-001`. This tests the production path while generating one request. The result is explicitly partial and never creates an article-wide `result.json`.
+Run the A1 command above with `--field bias_types --batch 2` and a new run directory, e.g. `runs/smoke-p1-official-thinking-bias2-001`. This tests the production path while generating one request. The result is explicitly partial and never creates an article-wide `result.json`.
 
 Check `manifest.json`, `fields/bias_types/batch-02/field-01.raw.txt`, `.reasoning.txt`, `.final.txt`, `.usage.json`, `.validated.json`, and `fields/bias_types/consolidated-review.json`. Sampling need not reproduce the earlier wording exactly; the check concerns correct requests, reasoning separation, source validation, audit files and consolidation.
 
@@ -40,7 +42,7 @@ The original HTTP response is saved before interpretation. The shared decoder ac
 
 ## Consolidation
 
-`run_batch_field.consolidate` removes only identical complete value/evidence objects. JSON key order is ignored; value case, wording, evidence order, quotes, pages, sections and chunk IDs remain significant. Same concept with different wording or evidence stays separate. It does not combine evidence across differently represented values. Batch provenance is saved alongside the consolidated field. Notes are retained with batch labels. Empty batches do not erase findings from other batches.
+Within each field, `run_batch_field.consolidate` combines values whose text is identical and adds their distinct evidence in first-seen order. Differences in case or wording keep values separate. The consolidated field records the contributing batches. Notes retain their batch labels. Empty batches do not erase findings from other batches.
 
 A field result is emitted only when every selected article batch succeeded and the run covers all batches. Partial/failed runs retain `consolidated-review.json` with errors and provenance. The article `result.json` is emitted only when all fields succeed and no field/batch filter was used. Absence means not found in the supplied article context, not proof of real-world absence.
 

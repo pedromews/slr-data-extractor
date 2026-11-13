@@ -23,8 +23,6 @@ def main():
     grouping.add_argument('--batch-plan', type=Path, help='Reuse frozen chunk IDs; token verification still required')
     grouping.add_argument('--chunks-per-batch', type=int, help='Group consecutive chunks by count; token verification still required')
     parser.add_argument('--schema', type=Path, help='Override the saved review schema explicitly')
-    parser.add_argument('--include-retrieval-terms', action='store_true',
-                        help='Include retrieval terms in the prompt for a controlled comparison')
     parser.add_argument('--config', type=Path, help='Use an explicit model configuration')
     parser.add_argument('--field-prompt-style', choices=['instruction'])
     args = parser.parse_args()
@@ -36,8 +34,6 @@ def main():
     config = json.loads(config_path.read_text())
     if args.field_prompt_style:
         config['field_prompt_style'] = args.field_prompt_style
-    if args.include_retrieval_terms:
-        config['include_retrieval_terms_in_prompt'] = True
     if config.get('evidence_mode') != 'segment_ids':
         raise ValueError('Use a source run configured for segment_ids')
     schema_path = args.schema or source / 'schema.json'

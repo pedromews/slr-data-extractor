@@ -86,14 +86,20 @@ def _build_chunks(
     return chunks
 
 
-CHUNKING_VERSION = '2-section-boundaries'
+CHUNKING_VERSION = '3-exclude-bibliography'
+
+_BIBLIOGRAPHY_HEADING = re.compile(
+    r'^(?:(?:\d+(?:\.\d+)*|[IVXLCDM]+)[.)]?\s+)?'
+    r'(?:references|bibliography|works\s+cited)\s*[:.]?$', re.I
+)
 
 
 def build_chunks(pages: list[PageText], *, max_chars: int, overlap_chars: int) -> list[Chunk]:
-    """Split at annotated section transitions; overlap never crosses a boundary."""
+    """Split annotated article sections into chunks, excluding the bibliography."""
     if max_chars <= 0 or not 0 <= overlap_chars < max_chars:
         raise ValueError('Require max_chars > 0 and 0 <= overlap_chars < max_chars')
     groups = []
+    start_new_group = False
     for page in pages:
         spans = page.sections or ({'start': 0, 'end': len(page.text), 'section': None},)
         cursor = 0
@@ -102,8 +108,12 @@ def build_chunks(pages: list[PageText], *, max_chars: int, overlap_chars: int) -
                 raise ValueError('Section spans must cover page text in order without gaps or overlaps')
             cursor = span['end']
             section = span['section']
-            if not groups or groups[-1][0] != section:
+            if section and _BIBLIOGRAPHY_HEADING.fullmatch(section.split(' > ', 1)[0].strip()):
+                start_new_group = True
+                continue
+            if start_new_group or not groups or groups[-1][0] != section:
                 groups.append((section, []))
+                start_new_group = False
             groups[-1][1].append(PageText(page.page, page.text[span['start']:span['end']]))
         if cursor != len(page.text):
             raise ValueError('Section spans do not cover the complete page')

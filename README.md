@@ -1,7 +1,7 @@
 # Schema-based SLR data extraction
 
 Modular pilot for the *Gender and Beyond* case study. Python 3.11.
-Parser → page JSON → chunking → lexical retrieval → local LLM → validation.
+Parser → page JSON → chunking → local LLM → validation.
 Final evaluation and corpus-wide execution are intentionally not implemented.
 
 ## Setup and tests
@@ -83,7 +83,7 @@ PYTHONPATH=src .venv/bin/python -m slr_data_extraction.execution.cli \
 Endpoint: `http://127.0.0.1:8000/v1`. No commercial API is used. The OpenAI SDK
 is only a client for the local compatible server. The runner verifies vLLM
 version and model ID, tokenizes all prompts, and aborts if any prompt plus output
-budget exceeds context. It never truncates or changes retrieval per model.
+budget exceeds context. It rejects requests that exceed the budget.
 
 Each field saves the raw HTTP response before parsing, validation output, elapsed
 time and errors. A failed run retains preceding fields and has status `failed`;
@@ -93,7 +93,7 @@ log; `/models` alone cannot attest it.
 
 ## Review before expansion
 
-Inspect PDF reading order, page/section evidence, claim meaning and retrieval
+Inspect PDF reading order, page/section evidence, claim meaning and document
 coverage for this one article. `not_found_in_context` means no support in selected
 passages, not proven absence from the whole paper. Sections are heuristic;
 null is valid. Exact text matching is not semantic entailment verification.
@@ -125,14 +125,11 @@ Relations, value IDs, numeric/categorical types and advanced normalization polic
 are deferred. No evaluation metrics or corpus-wide execution are implemented.
 See [the MVP contract](docs/schema-contract.md).
 
-`config/models/qwen.json` is the source of execution parameters, including chunking,
-retrieval and generation. `top_k` means retrieved chunks; `sampling_top_k` is the
-vLLM sampling parameter. `config/models/models.json` only lists candidate models; it does
-not override the execution configuration. Low-level chunking/retrieval functions
-require explicit parameters rather than conflicting defaults.
+`config/models/qwen.json` is the source of execution parameters, including chunking and generation. The vLLM sampling parameter is set through
+`sampling_top_k`. Use `scripts/run_article.py` for full-article batching.
 
-The Gender and Beyond schema is `4.1-mvp`; the output format remains `4.0-mvp`.
-The verbatim prompt is `5.4-no-retrieval-terms`; the evidence-ID prompt is `6.2-evidence-ids-no-retrieval-terms`.
+The Gender and Beyond schema is `4.7-mvp`. The output format remains `4.0-mvp`.
+The evidence-ID prompt is version 7.4.
 Previous run folders are preserved, but their formats/prompts are not equivalent.
 Prepare a new run before executing this version:
 
@@ -148,9 +145,8 @@ PYTHONPATH=src .venv/bin/python -m slr_data_extraction.execution.cli \
 ## Chunking package
 
 - `src/slr_data_extraction/chunking/chunking_creation.py`: page-aware chunk creation.
-- `src/slr_data_extraction/chunking/chunk_selection.py`: lexical chunk ranking and selection.
 - `src/slr_data_extraction/chunking/__init__.py`: exports `PageText`, `Chunk`,
-  `build_chunks` and `rank_chunks` for callers.
+  and `build_chunks` for callers.
 
 Source snapshots and code hashes include nested Python modules.
 
@@ -180,8 +176,7 @@ src/slr_data_extraction/
 │   └── pdf_parser.py
 ├── chunking/
 │   ├── __init__.py
-│   ├── chunking_creation.py
-│   └── chunk_selection.py
+│   └── chunking_creation.py
 ├── validation/
 │   ├── __init__.py
 │   ├── evidence_validation.py
@@ -205,10 +200,10 @@ provide a study ID; an optional `--title` overrides the PDF metadata title.
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m slr_data_extraction.execution.cli \
-  --input data/papers/P1-paper-title.pdf \
-  --study-id P1 \
+  --input data/papers/A1-paper-title.pdf \
+  --study-id A1 \
   --config config/models/qwen.json \
-  --run-dir runs/pilot-P1-pdf-prepared-001 \
+  --run-dir runs/pilot-A1-pdf-prepared-001 \
   --prepare-only
 ```
 
@@ -218,6 +213,5 @@ block preparation and inference, but the parsed article remains available for
 inspection. JSON input retains its existing metadata; `--study-id` and `--title`
 are PDF-only options. No OCR is performed. The Ollama CLI still takes page JSON.
 
-The model receives only the field name and definition. `retrieval_terms` remain
-in the review schema for chunk ranking, but are excluded from the prompt in both
-verbatim and evidence-ID modes, including full-article batches.
+The final profile supplies the field name, definition, and keywords in the prompt.
+Keywords guide extraction. The runner processes every chunk in document order.

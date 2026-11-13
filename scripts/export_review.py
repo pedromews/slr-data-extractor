@@ -1,4 +1,4 @@
-"""Export PX-pipeline-output.json files to a specialist review workbook.
+"""Export AX-pipeline-output.json files to a specialist review workbook.
 
 Uses only Python's standard library; no inference, scoring or semantic merging.
 """
@@ -77,20 +77,27 @@ def evidence_text(value):
 
 def load_articles(run_dir, references_dir, schema):
     require(run_dir.is_dir(), f'Run directory not found: {run_dir}')
-    paths = list(run_dir.glob('P*-pipeline-output.json'))
-    require(paths, f'No PX-pipeline-output.json files in {run_dir}')
+    paths = sorted(run_dir.glob('[AP]*-pipeline-output.json'))
+    require(paths, f'No AX-pipeline-output.json files in {run_dir}')
     names = [f['name'] for f in schema['fields']]
     require(names and len(set(names)) == len(names), 'Schema fields must be nonempty and unique')
     articles = []
+    seen = set()
     for path in paths:
-        match = re.fullmatch(r'(P[1-9][0-9]*)-pipeline-output\.json', path.name)
+        match = re.fullmatch(r'[AP]([1-9][0-9]*)-pipeline-output\.json', path.name)
         require(match is not None, f'Invalid article filename: {path.name}')
-        sid = match[1]
+        sid, legacy_sid = 'A'+match[1], 'P'+match[1]
+        require(sid not in seen, f'Multiple outputs for {sid}: supply one file per article')
+        seen.add(sid)
         result = read_json(path)
-        reference = read_json(references_dir / f'{sid}-human-reference.json')
+        reference_path = references_dir / f'{sid}-human-reference.json'
+        if not reference_path.exists():
+            reference_path = references_dir / f'{legacy_sid}-human-reference.json'
+        reference = read_json(reference_path)
         for label, document in [('output', result), ('reference', reference)]:
             if 'study_id' in document:
-                require(document['study_id'] == sid, f'{sid}: {label} study_id differs from filename')
+                require(document['study_id'] in (sid, legacy_sid),
+                        f'{sid}: {label} study_id differs from filename')
         extracted = fields_by_name(result, names, sid+' output')
         human = fields_by_name(reference, names, sid+' reference')
         records = {'L': [], 'H': []}
@@ -244,7 +251,7 @@ INSTRUCTION_LAYOUT = {'properties': ['<sheetPr xmlns="http://schemas.openxmlform
            [('A', '1', 'IDs e valores'),
             ('B',
              '1',
-             'P1-Lxx identifica um item da LLM; P1-Hxx, um valor do gabarito. Avalie o significado, não '
+             'A1-Lxx identifica um item da LLM; A1-Hxx, um valor do gabarito. Avalie o significado, não '
              'apenas as palavras. Dois textos equivalentes podem recuperar o mesmo valor.')]),
           (5,
            '42.0',
@@ -258,7 +265,7 @@ INSTRUCTION_LAYOUT = {'properties': ['<sheetPr xmlns="http://schemas.openxmlform
            [('A', '1', 'IDs do gabarito'),
             ('B',
              '1',
-             'Digite um ou mais IDs separados por ponto e vírgula, por exemplo P1-Hxx; P1-Hyy. Se um valor '
+             'Digite um ou mais IDs separados por ponto e vírgula, por exemplo A1-Hxx; A1-Hyy. Se um valor '
              'válido não estiver no recorte, escreva “não está no recorte” e explique na observação. Não '
              'presuma que o recorte é o gabarito completo.')]),
           (7,
@@ -340,7 +347,7 @@ ARTICLE_LAYOUT = {'properties': ['<sheetPr xmlns="http://schemas.openxmlformats.
                 'bottom="0.75" footer="0.0" header="0.0" left="0.7" right="0.7" top="0.75" />',
                 '<pageSetup xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
                 'orientation="landscape" />'],
- 'rows': [(1, '27.75', [('A', '3', 'P1')]),
+ 'rows': [(1, '27.75', [('A', '3', 'A1')]),
           (2,
            '15',
            [('A', '5', 'Avaliador:'),
@@ -613,7 +620,7 @@ class ReviewWorkbook:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run-dir', type=Path, required=True, help='Folder containing PX-pipeline-output.json files')
+    parser.add_argument('--run-dir', type=Path, required=True, help='Folder containing AX-pipeline-output.json files')
     parser.add_argument('--output', type=Path, help='XLSX destination; defaults to outputs/review.xlsx; existing names receive a numeric suffix')
     parser.add_argument('--references-dir', type=Path, default=ROOT/'data/references')
     parser.add_argument('--schema', type=Path, default=ROOT/'config/gender_and_beyond_schema.json')

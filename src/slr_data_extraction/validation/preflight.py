@@ -31,5 +31,5 @@ def preflight(config, prepared, directory):
             limit = min(config['max_model_len'], tokens['max_model_len'])
             if tokens['count'] + config['max_tokens'] > limit:
                 raise ValueError(f"Context overflow for {item['field'].name}; "
-                                 'no truncation or model-dependent retrieval adjustment applied')
+                                 'no truncation applied')
 

@@ -8,10 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 class PromptStyleTests(unittest.TestCase):
     def test_pair_preserves_controls_and_evidence(self):
         for mode in ('segment_ids',):
-            for terms in (False, True):
+            for terms in (None, False, True):
                 with self.subTest(mode=mode, terms=terms):
                     config = json.loads((ROOT/'config/models/qwen.json').read_text())
-                    config.update(evidence_mode=mode, include_retrieval_terms_in_prompt=terms)
+                    config['evidence_mode'] = mode
+                    if terms is not None:
+                        config['include_keywords_in_prompt'] = terms
                     a = ExtractionPipeline(ROOT/'config/gender_and_beyond_schema.json', config)
                     b = ExtractionPipeline(ROOT/'config/gender_and_beyond_schema.json',
                                            dict(config, field_prompt_style='instruction'))
@@ -30,7 +32,9 @@ class PromptStyleTests(unittest.TestCase):
                                          ub.split('Output JSON schema: ')[1])
                         self.assertIn(x['field'].definition, ub)
                         self.assertIn(a.review.title, ub)
-                        self.assertEqual('Retrieval terms:' in ub, terms)
+                        expected_keywords = json.dumps(x['field'].keywords, ensure_ascii=False)
+                        self.assertIn(f'Keywords: {expected_keywords}', ua)
+                        self.assertIn(f'Keywords: {expected_keywords}', ub)
                         self.assertEqual(rb['messages'][0]['content'], SYSTEM_PROMPT)
                         self.assertIn(json.dumps(x['field'].name), ub)
                         self.assertNotIn('{field_definition}', ub)

@@ -58,7 +58,7 @@ class EvidenceSegmentsTests(unittest.TestCase):
                 'values': [{'value': 'Gender bias', 'evidence_ids': list(catalog)}]})
             raw = SimpleNamespace(text='original response', parse=lambda: SimpleNamespace(
                 choices=[SimpleNamespace(finish_reason='stop', message=SimpleNamespace(
-                    refusal=None, content=content))]))
+                    refusal=None, model_dump=lambda: {'content': content}))], usage=None))
             pipeline.client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(
                 with_raw_response=SimpleNamespace(create=lambda **kwargs: raw))))
             result = pipeline.extract([item], article['pages'], Audit(directory))

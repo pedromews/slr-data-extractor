@@ -20,7 +20,6 @@ from ..validation.preflight import preflight
 from ..pipeline import ExtractionPipeline, PROMPT_VERSION
 from ..parsing.pdf_parser import parse_pdf
 from ..chunking.chunking_creation import CHUNKING_VERSION
-from ..chunking.chunk_selection import SELECTION_VERSIONS
 from ..chunking.evidence_segments import build_catalog, SEGMENT_VERSION
 from ..definitions.schema_definition import fingerprint
 from ..definitions.result_definition import OUTPUT_VERSION
@@ -51,10 +50,6 @@ def save_preparation(directory, pipeline, article):
     write_json(directory / 'chunks.json', [asdict(c) for c in chunks])
     for index, item in enumerate(prepared):
         write_json(directory / f'field-{index + 1:02d}.request.json', item['request'])
-    write_json(directory / 'retrieval.json', [
-        {'field': item['field'].name, 'selected': [c.chunk_id for c in item['selected']],
-         'not_selected': [c.chunk_id for c in chunks if c not in item['selected']]}
-        for item in prepared])
     return chunks, prepared
 
 
@@ -110,8 +105,7 @@ def main():
                         schema_sha256=fingerprint(pipeline.schema),
                         output_version=OUTPUT_VERSION, prompt_version=pipeline.prompt_version,
                         evidence_mode=pipeline.evidence_mode,
-                        selection_method=pipeline.selection_method,
-                        selection_version=SELECTION_VERSIONS[pipeline.selection_method],
+                        context_policy='all chunks in document order',
                         segment_version=SEGMENT_VERSION if pipeline.evidence_mode == "segment_ids" else None)
         chunks, prepared = save_preparation(directory, pipeline, article)
         if args.prepare_only:

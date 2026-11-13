@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Annotated
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
 
 
 # Minimal valid JSON:
@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 #     {
 #       "name": "bias_types",
 #       "definition": "Bias types explicitly reported by the study.",
-#       "retrieval_terms": ["bias", "fairness"]
+#       "keywords": ["bias", "fairness"]
 #     }
 #   ]
 # }
@@ -24,8 +24,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 # Invalid examples: each change below, applied independently to the valid
 # example, triggers a validation error:
 # - Remove "definition": a required property is missing.
-# - Set "retrieval_terms": "bias": a list is required, not a string.
-# - Set "retrieval_terms": []: at least one term is required.
+# - Set "keywords": "bias": a list is required, not a string.
+# - Set "keywords": []: at least one term is required.
 # - Set "name": "Bias Types": identifiers must match ^[a-z][a-z0-9_]*$.
 # - Set "definition": "   ": text must contain non-whitespace characters.
 # - Add "value_type": "text" to the field: this property is not part of the MVP.
@@ -48,7 +48,9 @@ class Contract(BaseModel):
 class FieldDefinition(Contract):
     name: Identifier
     definition: Text
-    retrieval_terms: list[Text] = Field(min_length=1)
+    keywords: list[Text] = Field(
+        min_length=1, validation_alias=AliasChoices("keywords", "retrieval_terms")
+    )
 
 
 class ReviewSchema(Contract):

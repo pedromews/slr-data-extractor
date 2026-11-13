@@ -14,13 +14,13 @@ from pathlib import Path
 import pypdf
 from pypdf import PdfReader
 
-PARSER_VERSION = "2"
+PARSER_VERSION = "3"
 # Deliberately conservative: an entire line must be a recognizable heading.
 HEADING = re.compile(
     r"^(?:(?:\d+(?:\.\d+)*|[IVX]+)[.)]?\s+)?"
     r"(?:abstract|introduction|background|related work|methodology|methods|"
     r"experimental setup|results|discussion|limitations|threats to validity|"
-    r"conclusions?|conclusions? and future work|references)\s*$", re.I
+    r"conclusions?|conclusions? and future work|references|bibliography|works cited)\s*$", re.I
 )
 
 

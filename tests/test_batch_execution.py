@@ -17,12 +17,13 @@ def result(value='bias', quote='Bias.', notes=None):
 
 
 class BatchExecutionTests(unittest.TestCase):
-    def test_dedup_is_exact_and_keeps_provenance_and_notes(self):
+    def test_exact_value_merges_evidence_and_keeps_provenance_and_notes(self):
         merged, provenance = module.consolidate('bias_types', [
             (1, result(notes='Proposed')), (2, result()),
             (3, result(value='Bias')), (4, result(quote='Other evidence.'))])
-        self.assertEqual(len(merged.values), 3)
-        self.assertEqual(provenance, [[1, 2], [3], [4]])
+        self.assertEqual([value.value for value in merged.values], ['bias', 'Bias'])
+        self.assertEqual([e.quote for e in merged.values[0].evidence], ['Bias.', 'Other evidence.'])
+        self.assertEqual(provenance, [[1, 2, 4], [3]])
         self.assertEqual(merged.notes, 'Batch 1: Proposed')
 
     def test_empty_batch_does_not_erase_other_findings(self):

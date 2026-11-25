@@ -20,8 +20,8 @@
       ]
     },
     {
-      "name": "software_engineering_tasks_or_contexts",
-      "definition": "Software engineering activities and professional or educational contexts in which bias or fairness in LLMs or generative AI is explicitly investigated or discussed. Activities may be performed using these systems or represented in their generated content. The extraction target is the specific activity or context, whether evaluated or proposed. Profession names and assigned roles alone do not establish the performance or representation of a technical activity. Evaluation of an activity does not imply that bias was found. Internal pipeline construction, configuration, orchestration and infrastructure fall outside this scope when their only role is supporting the system.",
+      "name": "software_engineering_tasks",
+      "definition": "Software engineering activities in which bias or fairness in LLMs or generative AI is explicitly investigated or discussed. Activities may be performed using these systems or represented in their generated content. The extraction target is the specific activity, whether evaluated or proposed. Recruitment and education as general contexts fall outside this scope. Profession names and assigned roles alone do not establish the performance or representation of a technical activity. Evaluation of an activity does not imply that bias was found. Internal pipeline construction, configuration, orchestration and infrastructure fall outside this scope when their only role is supporting the system.",
       "keywords": [
         "task",
         "software engineering",
@@ -30,9 +30,10 @@
         "test",
         "requirements",
         "design",
-        "recruitment",
-        "hiring",
-        "education"
+        "testing",
+        "bug",
+        "analysis",
+        "maintenance"
       ]
     },
     {

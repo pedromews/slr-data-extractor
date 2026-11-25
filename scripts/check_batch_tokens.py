@@ -15,10 +15,12 @@ def check_requests(http, root, model_id, requests, context_limit, output):
     for filename, request in requests:
         if request['model'] != model_id:
             raise ValueError(f'Model mismatch in {filename}')
-        kwargs = request.get('extra_body', {}).get('chat_template_kwargs', {})
-        response = http.post(root + '/tokenize', json={
-            'model': request['model'], 'messages': request['messages'],
-            'add_generation_prompt': True, 'chat_template_kwargs': kwargs})
+        payload = {'model': request['model'], 'messages': request['messages'],
+                   'add_generation_prompt': True}
+        kwargs = request.get('extra_body', {}).get('chat_template_kwargs')
+        if kwargs is not None:
+            payload['chat_template_kwargs'] = kwargs
+        response = http.post(root + '/tokenize', json=payload)
         write_json(output / filename.replace('.request.json', '.tokenize.json'), {
             'status_code': response.status_code, 'body': response.text})
         response.raise_for_status()

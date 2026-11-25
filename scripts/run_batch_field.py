@@ -92,8 +92,6 @@ def main():
             raise ValueError('Request differs from token-approved request')
         request = json.loads(path.read_text())
         expected = pipeline._request(field, selected, article['pages'])
-        expected.pop('response_format', None)
-        expected['extra_body']['chat_template_kwargs'] = {'enable_thinking': config.get('enable_thinking', False)}
         if request != expected:
             raise ValueError('Current code/config cannot reproduce approved request')
         items.append({'field': field, 'selected': selected, 'request': request})

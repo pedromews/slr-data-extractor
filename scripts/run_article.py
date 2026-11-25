@@ -28,9 +28,8 @@ def main():
     if args.batch is not None and args.field is None:
         parser.error('--batch requires --field')
     config = json.loads(args.config.read_text())
-    if (config.get('enable_thinking') is not True or
-            config.get('constrained_generation') is not False or config['max_tokens'] != 4096):
-        parser.error('Official profile requires thinking=true, constrained_generation=false, max_tokens=4096')
+    if type(config.get('max_tokens')) is not int or config['max_tokens'] < 1:
+        parser.error('Model profile requires a positive integer max_tokens')
     pipeline = ExtractionPipeline(args.schema, config)
     names = [f.name for f in pipeline.review.fields]
     if args.field and args.field not in names:

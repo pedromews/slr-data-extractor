@@ -2,7 +2,7 @@
 
 The official full-article entry point is `scripts/run_article.py`. The older `execution.cli` remains a pilot entry point and is used by the official runner only with `--prepare-only` to parse and snapshot the source. Do not use its direct generation mode for final experiments.
 
-## Selected configuration
+## Shared workflow and Qwen configuration
 
 - Prompt 7.4, instruction template, keywords included in the prompt.
 - Schema 4.7 (specialist revisions must receive a new version before final evaluation).
@@ -16,7 +16,7 @@ The model revision is a declared server launch parameter; `/models` alone cannot
 
 ## Execution
 
-From the repository root, with the local Qwen server ready:
+Start the local server with the model profile you want to run. The command below uses Qwen by default. For Llama, pass --config config/models/llama-3.1-8b-awq.json to both the server launcher and article runner, and choose a new run directory.
 
 ```bash
 PYTHONPATH=src "$SCRATCH/slr-client-venv/bin/python" scripts/run_article.py \
@@ -50,7 +50,7 @@ The top-level runner deliberately requires a new directory and has no automatic 
 
 ## Audit findings and local verification
 
-The previous direct pipeline requested response_format, while the batch scripts removed it and forced thinking off. The pipeline now has explicit generation switches; the final profile selects the tested behavior, and both batch preparation and execution use its thinking flag. The tested reasoning decoder is shared by the diagnostic and official extraction path.
+Batch preparation and execution build requests from the same model profile. Qwen uses thinking and 4,096 output tokens. Llama uses direct generation and 2,048 output tokens. Both profiles request JSON in the prompt and validate it after generation.
 
 Local replay of the saved P1 schema-4.6 bias_types batch 2 thinking-on response: newly constructed request exactly matches the diagnostic request; final result exactly matches the saved diagnostic result; full source validation succeeds; reasoning/final/usage artifacts are written. Missing or unfinished reasoning is rejected. Existing pilot and batch-execution checks passed (14 checks); no new experiment or interruption campaign was added.
 
@@ -78,3 +78,11 @@ export HF_HOME="$SCRATCH/huggingface"
 ```
 
 `server-command.txt` records the resolved API-server command used in the successful tupi1 check. `environment.json` records hardware, driver, Python and configuration/package-snapshot SHA-256 hashes. Model weights are pinned by Hugging Face revision in the model config. The server and client are separate environments; their OpenAI SDK versions differ intentionally in this captured inventory.
+
+## Mistral NeMo compatibility diagnostics
+
+The pinned candidate checkpoint is Ichigo2899/mistralai-Mistral-Nemo-Instruct-2407-AWQ at revision 332962f72b9295b693f3245e1e2607e2396f61df. Both diagnostic profiles use float16, an 8,192-token context, a 2,048-token output budget, temperature zero, and seed 42. The unconstrained profile is `config/models/mistral-nemo-12b-awq.json`; the constrained diagnostic profile is `config/models/mistral-nemo-12b-awq-constrained.json`.
+
+On tupi6, the checkpoint loaded with vLLM 0.11.0 and the AWQ Marlin kernel. All 192 A1 requests and 144 A8 requests passed token checks. Four unconstrained generation calls returned prose around JSON and failed parsing. Four constrained calls passed structural validation but returned single-character values. An offline check in the installed XGrammar environment confirmed that it interpreted the JSON Schema pattern `\S` as a whole-string match, rejecting multiword values.
+
+The request builder now expands this pattern to `[\s\S]*\S[\s\S]*` only in the schema sent to constrained decoding. Prompt messages and post-generation validation retain their original schemas. Local regression tests cover multiword values, blank rejection, schema isolation, and unchanged messages. Generate new prepared requests after applying this fix; previously approved constrained requests describe the faulty grammar and must remain preserved. The corrected Mistral extraction diagnostics still need to pass before adopting its final configuration. These diagnostics are development runs, not final evaluation results.

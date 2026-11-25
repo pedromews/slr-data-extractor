@@ -44,10 +44,7 @@ def main():
         raise ValueError('Chunks differ from source run; investigate before comparison')
 
     def request(field, selected):
-        result = pipeline._request(field, selected, article['pages'])
-        result.pop('response_format', None)
-        result['extra_body']['chat_template_kwargs'] = {'enable_thinking': config.get('enable_thinking', False)}
-        return result
+        return pipeline._request(field, selected, article['pages'])
 
     if args.batch_plan:
         frozen = json.loads(args.batch_plan.read_text())

@@ -1,0 +1,55 @@
+# Ten-article, three-model experiment
+
+Prepare the article corpus once, then run each model separately over that same corpus. Human references are not model inputs. The model server must be running on the allocated node; this launcher does not start, stop, or switch GPU servers.
+
+## Frozen article inputs
+
+The prepared `final-corpus-v2` contains all ten articles, 329 chunks, and 2,632 planned generation calls per model (7,896 for three models). The first preparation is preserved as `final-corpus-v1`; it was blocked by missing fontTools. Version 2 was re-extracted with pypdf 6.19.0 and fontTools 4.69.1, with no parser review flags. All models must use the transferred version 2 JSONs; PCAD does not need to reparse the PDFs. Zero review flags do not certify perfect PDF reading order or scientific completeness.
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/prepare_corpus.py \
+  --input-dir '/path/to/the/ten/papers' \
+  --output-dir data/final-corpus-v2
+```
+
+The directory must contain one source for every A1--A10 or P1--P10 identifier. When both a JSON and PDF are present for an article, the JSON is preferred; duplicate JSON sources are rejected. PDF sources are parsed with the existing pipeline parser. JSON identities are normalized to A1--A10 without changing the article text. Original source files are archived, and the corpus stores the parsed article JSONs, source/JSON/chunk hashes, frozen schema, and expected call counts. Review flags are preserved. A corpus requiring review cannot be used for execution. Preparation never overwrites an existing corpus directory.
+
+Use `manifest.json` to inspect preparation outcomes. Resolve document problems through an explicit revision and a new corpus version; do not clear review flags without investigating them. Article inputs and runs are ignored by Git and must be transferred separately to PCAD. Extract the entire corpus directory, including its sources and manifest.
+
+## Model profiles
+
+- Qwen: `config/models/qwen3-14b-awq-final.json`
+- Llama: `config/models/llama-3.1-8b-awq.json`
+- Mistral: `config/models/mistral-nemo-12b-awq-constrained.json`
+
+Run the short Llama compatibility check before committing its full corpus execution. Use the appropriate profile with `scripts/serve_pilot.py` and a new server log directory. Keep the server alive in tmux or a job allocation. The experiment checks its declared checkpoint revision, dtype, vLLM version, and context against `launch.json`, and checks the live model and API version. The API alone does not independently attest to the weights revision or dtype; retain the launch and engine logs.
+
+## One model across all ten articles
+
+Example with Mistral and the tupi5 server:
+
+```bash
+PYTHONPATH=src "$SCRATCH/slr-client-venv/bin/python" scripts/run_experiment.py \
+  --corpus data/final-corpus-v2 \
+  --config config/models/mistral-nemo-12b-awq-constrained.json \
+  --server-log-dir runs/server-mistral-nemo-bfloat16-tupi5-001 \
+  --run-dir runs/final-mistral-v1
+```
+
+Use a new run directory per model. No field or batch filters are applied. Every article is handled by `scripts/run_article.py`, which checks all request token budgets before generating that article's extractions. Corpus hashes, chunk settings, prepared chunks, schema, code, and model profile are checked. Model-specific configurations may change token counts but must preserve the frozen chunks. A field's failed calls remain failures, and other articles can continue.
+
+For token checks only, add `--prepare-only` and choose a separate directory such as `runs/preflight-mistral-v1`. This performs no generation. A token-only experiment cannot be resumed as a generation experiment.
+
+## Outputs, failures, and interruptions
+
+- `manifest.json`: experiment identity and per-article status.
+- `A1.log` through `A10.log`: article runner output and errors.
+- `articles/A1/` through `articles/A10/`: original production audit artifacts.
+- `outputs/A1-pipeline-output.json` through `outputs/A10-pipeline-output.json`: only successful complete article results, suitable for the review exporter.
+- `server-evidence/`: saved launch, installed package inventory, and GPU information when available.
+
+No result is exported for a failed or interrupted article. Failed articles must be included in the evaluation's failure accounting; a missing result is not a successful empty extraction. The spreadsheet exporter currently consumes complete outputs, so the experiment manifest remains necessary to account for failures.
+
+After an interruption, use the same command with `--resume`. The launcher checks the frozen identity, prevents concurrent execution with a lock, and skips **every previously attempted article**, including failed or interrupted articles. It proceeds only with never-attempted articles. A partially processed article is never restarted automatically. Preserved incomplete article outputs remain available for inspection. Changes to code, the corpus, configuration, or preparation mode prevent resume.
+
+Stop the current server before loading the next model, then repeat with that model's profile, server log directory, and new experiment directory. The intended final protocol is ten articles per model, not repeated runs selected for favorable outputs.

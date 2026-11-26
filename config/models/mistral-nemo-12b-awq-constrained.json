@@ -3,7 +3,7 @@
   "model_revision": "332962f72b9295b693f3245e1e2607e2396f61df",
   "vllm_version": "0.11.0",
   "base_url": "http://127.0.0.1:8000/v1",
-  "dtype": "float16",
+  "dtype": "bfloat16",
   "max_model_len": 8192,
   "generation_config": "vllm",
   "temperature": 0.0,

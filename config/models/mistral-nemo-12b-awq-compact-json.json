@@ -1,0 +1,26 @@
+{
+  "model_id": "Ichigo2899/mistralai-Mistral-Nemo-Instruct-2407-AWQ",
+  "model_revision": "332962f72b9295b693f3245e1e2607e2396f61df",
+  "vllm_version": "0.11.0",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "dtype": "bfloat16",
+  "max_model_len": 8192,
+  "generation_config": "vllm",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 2048,
+  "max_chars": 2500,
+  "overlap_chars": 250,
+  "top_p": 1.0,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "sampling_top_k": -1,
+  "min_p": 0.0,
+  "repetition_penalty": 1.0,
+  "evidence_mode": "segment_ids",
+  "constrained_generation": true,
+  "structured_outputs_config": {
+    "backend": "xgrammar",
+    "disable_any_whitespace": true
+  }
+}

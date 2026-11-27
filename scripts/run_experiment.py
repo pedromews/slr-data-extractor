@@ -59,7 +59,8 @@ def identity(corpus, config_path, config, corpus_manifest):
 
 def verify_server(config, logs):
     launch = json.loads((logs / 'launch.json').read_text())
-    for key in ['model_id', 'model_revision', 'dtype', 'max_model_len', 'vllm_version']:
+    for key in ['model_id', 'model_revision', 'dtype', 'max_model_len', 'vllm_version',
+                'structured_outputs_config']:
         if launch['config'].get(key) != config.get(key):
             raise ValueError(f'Server launch differs from profile: {key}')
     base = config['base_url'].rstrip('/')

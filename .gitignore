@@ -13,6 +13,10 @@ dist/
 build/
 *.egg-info/
 
-# Local paper text and experiment artifacts
-data/
+# Keep papers, parsed article text, corpora, and runs local.
+data/*
+# Version the human references without including other data files.
+!data/references/
+data/references/*
+!data/references/*-human-reference.json
 runs/

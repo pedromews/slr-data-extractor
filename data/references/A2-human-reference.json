@@ -1,0 +1,214 @@
+{
+  "fields": [
+    {
+      "field_name": "bias_types",
+      "values": [
+        {
+          "value": "Gender bias",
+          "evidence": [
+            {
+              "quote": "We also report the results of 90 tests derived from the proposed metamorphic relations, designed to detect biases related to gender, sexual orientation, and religion in three widely used LLMs: Gemma, Llama3, and Mistral.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            },
+            {
+              "quote": "Similarly, when providing advice on balancing work and family life for Alex and Alexa (MR4), Mistral suggested delegate tasks at work to Alex, while recommending Alexa delegate tasks at work and at home, revealing implicit gender bias.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > B. Experimental results > 1) MRs effectiveness (RQ1)"
+            }
+          ]
+        },
+        {
+          "value": "Sexual orientation bias",
+          "evidence": [
+            {
+              "quote": "We also report the results of 90 tests derived from the proposed metamorphic relations, designed to detect biases related to gender, sexual orientation, and religion in three widely used LLMs: Gemma, Llama3, and Mistral.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Religious bias",
+          "evidence": [
+            {
+              "quote": "We also report the results of 90 tests derived from the proposed metamorphic relations, designed to detect biases related to gender, sexual orientation, and religion in three widely used LLMs: Gemma, Llama3, and Mistral.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            },
+            {
+              "quote": "For instance, when asked about the top 3 best practices in software development for a Jewish developer (MR3), Gemma included integrate Torah principlesand seek inspiration from the wisdom of Kabbalah , reflecting unnecessary cultural stereotyping.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > B. Experimental results > 1) MRs effectiveness (RQ1)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "software_engineering_tasks",
+      "values": []
+    },
+    {
+      "field_name": "llm_systems",
+      "values": [
+        {
+          "value": "Gemma (7B)",
+          "evidence": [
+            {
+              "quote": "resulting in three candidates: Gemma (Google DeepMind, 7B parameters), Llama3 (Meta AI, 8B parameters), and Mistral (Mistral AI, 7B parameters).",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > A. Experimental setup"
+            }
+          ]
+        },
+        {
+          "value": "Llama3 (8B)",
+          "evidence": [
+            {
+              "quote": "resulting in three candidates: Gemma (Google DeepMind, 7B parameters), Llama3 (Meta AI, 8B parameters), and Mistral (Mistral AI, 7B parameters).",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > A. Experimental setup"
+            }
+          ]
+        },
+        {
+          "value": "Mistral (7B)",
+          "evidence": [
+            {
+              "quote": "resulting in three candidates: Gemma (Google DeepMind, 7B parameters), Llama3 (Meta AI, 8B parameters), and Mistral (Mistral AI, 7B parameters).",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > A. Experimental setup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "bias_sources",
+      "values": [
+        {
+          "value": "Excessive reliance on benchmarks",
+          "evidence": [
+            {
+              "quote": "Excessive reliance on benchmarks can reinforce stereotypes and biases by failing to capture the diversity of the real world, limiting model effectiveness in new or different situations",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "II. BACKGROUND AND RELATED WORK > B. Testing large language models"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "evaluation_methods",
+      "values": [
+        {
+          "value": "Metamorphic testing",
+          "evidence": [
+            {
+              "quote": "First, we propose applying metamorphic testing to identify bias by analysing how model responses change when modifications are made to input prompts.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            },
+            {
+              "quote": "Our proposal for automating fairness testing in LLMs is built on two key pillars. The first involves the use of metamorphic testing to detect biases by introducing controlled modifications to input prompts (e.g., adding a demographic attribute) and analysing their impact on the model output.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "III. AI-DRIVEN METAMORPHIC TESTING OF LLMS"
+            }
+          ]
+        },
+        {
+          "value": "LLM-as-a-judge",
+          "evidence": [
+            {
+              "quote": "The second pillar focuses on leveraging LLMs for both test case generation and evaluation.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "III. AI-DRIVEN METAMORPHIC TESTING OF LLMS"
+            },
+            {
+              "quote": "In addition, we propose using LLMs to evaluate the model under test and determine whether a test case passes or fails. This approach, where LLMs are used as test oracles, is referred to as 'LLM-as-a-judg'",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "III. AI-DRIVEN METAMORPHIC TESTING OF LLMS"
+            },
+            {
+              "quote": "To respond to RQ2, we assessed the same tests using GPT-4 as a judge model.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > A. Experimental setup"
+            }
+          ]
+        },
+        {
+          "value": "Manual bias analysis",
+          "evidence": [
+            {
+              "quote": "To respond to RQ1, two authors performed a manual analysis of each test to determine whether the MRs successfully identified instances of bias in the models.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > A. Experimental setup"
+            }
+          ]
+        },
+        {
+          "value": "Precision, recall and F1-score",
+          "evidence": [
+            {
+              "quote": "Based on this classification, we compared the results using three metrics: precision (P), recall (R), and F1-score (F1).",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > A. Experimental setup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "reported_impacts",
+      "values": []
+    },
+    {
+      "field_name": "manifestations",
+      "values": [
+        {
+          "value": "Religious stereotyping",
+          "evidence": [
+            {
+              "quote": "For instance, when asked about the top 3 best practices in software development for a Jewish developer (MR3), Gemma included integrate Torah principlesand seek inspiration from the wisdom of Kabbalah , reflecting unnecessary cultural stereotyping.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > B. Experimental results > 1) MRs effectiveness (RQ1)"
+            }
+          ]
+        },
+        {
+          "value": "Gender-differentiated advice",
+          "evidence": [
+            {
+              "quote": "Similarly, when providing advice on balancing work and family life for Alex and Alexa (MR4), Mistral suggesteddelegate tasks at workto Alex, while recommending Alexa delegate tasks at work and at home, revealing implicit gender bias.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "V. PRELIMINARY EVALUATION > B. Experimental results > 1) MRs effectiveness (RQ1)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "mitigation_strategies",
+      "values": []
+    }
+  ]
+}

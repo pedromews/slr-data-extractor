@@ -1,0 +1,340 @@
+{
+  "fields": [
+    {
+      "field_name": "bias_types",
+      "values": [
+        {
+          "value": "Gender bias",
+          "evidence": [
+            {
+              "quote": "Particularly pressing are the problems of embedded bias- arising from data or modelling architectures - which can lead to discriminatory outcomes based on gender, ethnicity, age or disability.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Ethnicity bias",
+          "evidence": [
+            {
+              "quote": "Particularly pressing are the problems of embedded bias- arising from data or modelling architectures - which can lead to discriminatory outcomes based on gender, ethnicity, age or disability.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Age bias",
+          "evidence": [
+            {
+              "quote": "Particularly pressing are the problems of embedded bias- arising from data or modelling architectures - which can lead to discriminatory outcomes based on gender, ethnicity, age or disability.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Disability bias",
+          "evidence": [
+            {
+              "quote": "Particularly pressing are the problems of embedded bias- arising from data or modelling architectures - which can lead to discriminatory outcomes based on gender, ethnicity, age or disability.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Representation bias",
+          "evidence": [
+            {
+              "quote": "This includes incorporating fairness-aware preprocessing techniques, such as reweighting or stratified sampling, during the data handling stages to address imbalance and representation bias.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "II. DESIGN PRINCIPLES FOR BIAS-FREE AND AUTO-EVOLVING AI SOFTWARE > A. Principle 1: Fairness-by-Design"
+            },
+            {
+              "quote": "These pipelines can include built-in fairness filters and class balance validators to reduce representation bias early in the lifecycle.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. NOVEL METHODS FOR PIPELINE AUTOMATION AND REINFORCEMENT LEARNING INTEGRATION > A. Automated Data Curation and Labelling Pipelines"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "software_engineering_tasks",
+      "values": []
+    },
+    {
+      "field_name": "llm_systems",
+      "values": []
+    },
+    {
+      "field_name": "bias_sources",
+      "values": [
+        {
+          "value": "Data",
+          "evidence": [
+            {
+              "quote": "Particularly pressing are the problems of embedded bias- arising from data or modelling architectures - which can lead to discriminatory outcomes based on gender, ethnicity, age or disability.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Modeling architectures",
+          "evidence": [
+            {
+              "quote": "Particularly pressing are the problems of embedded bias- arising from data or modelling architectures - which can lead to discriminatory outcomes based on gender, ethnicity, age or disability.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Configuration choices",
+          "evidence": [
+            {
+              "quote": "However, few approaches focus on integrating fairness-aware strategies at the software engineering level, where configuration choices, pipeline orchestration, and component reuse can reintroduce or amplify biases.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Pipeline orchestration",
+          "evidence": [
+            {
+              "quote": "However, few approaches focus on integrating fairness-aware strategies at the software engineering level, where configuration choices, pipeline orchestration, and component reuse can reintroduce or amplify biases.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Component reuse",
+          "evidence": [
+            {
+              "quote": "However, few approaches focus on integrating fairness-aware strategies at the software engineering level, where configuration choices, pipeline orchestration, and component reuse can reintroduce or amplify biases.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "evaluation_methods",
+      "values": [
+        {
+          "value": "Demographic Parity Gap",
+          "evidence": [
+            {
+              "quote": "Demographic Parity Gap Difference in positive outcomes between sensitive groups (e.g., gender, ethnicity). Lower is better.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE I: KPIs for Generative AI Pipelines"
+            },
+            {
+              "quote": "Finally, to ensure that the proposed architecture delivers on its goals of fairness, security, transparency, and adaptability, we define a set of measurable Key Performance Indicators (KPIs). These KPIs provide a structured basis for evaluating generative AI pipelines across different domains and deployment contexts.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. REFERENCE ARCHITECTURE FOR GENERATIVE AI PIPELINES"
+            }
+          ]
+        },
+        {
+          "value": "Equal Opportunity Score",
+          "evidence": [
+            {
+              "quote": "Equal Opportunity Score True positive rate parity across sensitive attributes. Measures fairness in classification-based generation.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE I: KPIs for Generative AI Pipelines"
+            },
+            {
+              "quote": "Finally, to ensure that the proposed architecture delivers on its goals of fairness, security, transparency, and adaptability, we define a set of measurable Key Performance Indicators (KPIs). These KPIs provide a structured basis for evaluating generative AI pipelines across different domains and deployment contexts.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. REFERENCE ARCHITECTURE FOR GENERATIVE AI PIPELINES"
+            }
+          ]
+        },
+        {
+          "value": "Representation Balance",
+          "evidence": [
+            {
+              "quote": "Representation Balance Ratio of minority class samples generated to expected baseline in synthetic data.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE I: KPIs for Generative AI Pipelines"
+            },
+            {
+              "quote": "Finally, to ensure that the proposed architecture delivers on its goals of fairness, security, transparency, and adaptability, we define a set of measurable Key Performance Indicators (KPIs). These KPIs provide a structured basis for evaluating generative AI pipelines across different domains and deployment contexts.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. REFERENCE ARCHITECTURE FOR GENERATIVE AI PIPELINES"
+            }
+          ]
+        },
+        {
+          "value": "Differential testing for fairness violations",
+          "evidence": [
+            {
+              "quote": "Differential testing frameworks can compare the results of different model versions or configurations to detect behavioural regressions, fairness violations, or unintended drifts.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. NOVEL METHODS FOR PIPELINE AUTOMATION AND REINFORCEMENT LEARNING INTEGRATION > D. Automation of Evaluation and Validation"
+            }
+          ]
+        },
+        {
+          "value": "Custom benchmark suites evaluating bias",
+          "evidence": [
+            {
+              "quote": "Custom benchmark suites can be developed to evaluate key generative quality dimensions such as output diversity, coherence, factual accuracy, and bias, ensuring that models meet application-specific performance and ethical criteria.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. NOVEL METHODS FOR PIPELINE AUTOMATION AND REINFORCEMENT LEARNING INTEGRATION > D. Automation of Evaluation and Validation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "reported_impacts",
+      "values": [
+        {
+          "value": "Compromised trustworthiness",
+          "evidence": [
+            {
+              "quote": "These biases, unless mitigated at the software engineering level, compromise the trustworthiness and societal acceptance of AI applications.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Reduced societal acceptance",
+          "evidence": [
+            {
+              "quote": "These biases, unless mitigated at the software engineering level, compromise the trustworthiness and societal acceptance of AI applications.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Discriminatory outcomes based on sensitive attributes",
+          "evidence": [
+            {
+              "quote": "Particularly pressing are the problems of embedded bias- arising from data or modelling architectures - which can lead to discriminatory outcomes based on gender, ethnicity, age or disability.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "manifestations",
+      "values": []
+    },
+    {
+      "field_name": "mitigation_strategies",
+      "values": [
+        {
+          "value": "Fairness-aware preprocessing, including reweighting and stratified sampling",
+          "evidence": [
+            {
+              "quote": "This includes incorporating fairness-aware preprocessing techniques, such as reweighting or stratified sampling, during the data handling stages to address imbalance and representation bias.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "II. DESIGN PRINCIPLES FOR BIAS-FREE AND AUTO-EVOLVING AI SOFTWARE > A. Principle 1: Fairness-by-Design"
+            }
+          ]
+        },
+        {
+          "value": "Ensemble-based decision logic to reduce disparate impact",
+          "evidence": [
+            {
+              "quote": "Additionally, ensemble-based decision logic can be used to reduce disparate impact metrics, such as demographic parity or equal opportunity, by aggregating predictions from models with complementary fairness properties.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "II. DESIGN PRINCIPLES FOR BIAS-FREE AND AUTO-EVOLVING AI SOFTWARE > A. Principle 1: Fairness-by-Design"
+            }
+          ]
+        },
+        {
+          "value": "RLHF",
+          "evidence": [
+            {
+              "quote": "The proposed framework can support a complete RLHF pipeline through modular components tailored for generative AI.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. NOVEL METHODS FOR PIPELINE AUTOMATION AND REINFORCEMENT LEARNING INTEGRATION > C. Reinforcement Learning from Human Feedback"
+            }
+          ]
+        },
+        {
+          "value": "Bias auditors",
+          "evidence": [
+            {
+              "quote": "Examples of modular components within the architecture include bias auditors that continuously monitor model outputs and intermediate representations to detect demographic skew or performance disparities.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. REFERENCE ARCHITECTURE FOR GENERATIVE AI PIPELINES"
+            }
+          ]
+        },
+        {
+          "value": "Fairness checkers",
+          "evidence": [
+            {
+              "quote": "Bias diagnostics can also be automated through embedded fairness checkers that operate continuously during pipeline execution, enabling real-time detection and correction of discriminatory patterns.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "II. DESIGN PRINCIPLES FOR BIAS-FREE AND AUTO-EVOLVING AI SOFTWARE > A. Principle 1: Fairness-by-Design"
+            }
+          ]
+        },
+        {
+          "value": "Representative, multi-source datasets",
+          "evidence": [
+            {
+              "quote": "The proposed architecture incorporates fairness constraints and diagnostic tools, but the effectiveness of these tools depends heavily on the quality and diversity of the training data. Investment in representative, multi-source datasets and domain-specific bias taxonomies is essential to ensure the long-term fairness and reliability of generative models.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "V. DISCUSSION"
+            }
+          ]
+        },
+        {
+          "value": "Domain-specific bias taxonomies",
+          "evidence": [
+            {
+              "quote": "The proposed architecture incorporates fairness constraints and diagnostic tools, but the effectiveness of these tools depends heavily on the quality and diversity of the training data. Investment in representative, multi-source datasets and domain-specific bias taxonomies is essential to ensure the long-term fairness and reliability of generative models.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "V. DISCUSSION"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

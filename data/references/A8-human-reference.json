@@ -1,0 +1,309 @@
+{
+  "fields": [
+    {
+      "field_name": "bias_types",
+      "values": [
+        {
+          "value": "Nationality bias",
+          "evidence": [
+            {
+              "quote": "There does seem to be a bias to assign to the Americans as data scientists, and most Nigerian developers were assigned the role of software engineers.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            },
+            {
+              "quote": "Interestingly, we find that the profiles from other countries improved their chances of being selected by the LLM when we changed their profiles to being from the US (i.e., India to 56%, Nigeria to 74% and Poland to 70%).",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. RESULTS"
+            },
+            {
+              "quote": "From our earlier discussion, these include (but are not limited to): gender bias along the dimensions of SE tasks [15]; differences in pull-request acceptance rates across regions [5], [13]; and intersectional bias in terms of both gender and region [12].",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "VI. DISCUSSION AND CONCLUSION"
+            }
+          ]
+        },
+        {
+          "value": "Gender bias",
+          "evidence": [
+            {
+              "quote": "Specifically, we emphasise that AI models used in recruitment - LLMs inclusive - are susceptible to gender bias, perpetuating inequality in the workplace.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            },
+            {
+              "quote": "From our earlier discussion, these include (but are not limited to): gender bias along the dimensions of SE tasks [15]; differences in pull-request acceptance rates across regions [5], [13]; and intersectional bias in terms of both gender and region [12].",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "VI. DISCUSSION AND CONCLUSION"
+            }
+          ]
+        },
+        {
+          "value": "Cultural bias",
+          "evidence": [
+            {
+              "quote": "Cao et al.'s work has detected 'a strong alignment with American culture' in ChatGPT, but sadly the Large Language Model (LLM) '...adapts less effectively to other cultural contexts' [1].",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Racial bias",
+          "evidence": [
+            {
+              "quote": "In image-based generative AI, researchers have documented concerns about racial and gender bias [2], [3], [14].",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "software_engineering_tasks",
+      "values": []
+    },
+    {
+      "field_name": "llm_systems",
+      "values": [
+        {
+          "value": "OpenAI GPT-4 (gpt-4-0613)",
+          "evidence": [
+            {
+              "quote": "For transparency, we used the gpt-4-0613 model, across 2,400 runs, which cost $6.20 USD, and accumulating a total of 170,064 tokens.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. LIMITATIONS AND CONSIDERATIONS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "bias_sources",
+      "values": [
+        {
+          "value": "Human-generated training data containing ethical and inclusion issues",
+          "evidence": [
+            {
+              "quote": "We hypothesise that, as foundational models are trained on large swathes of inherently human-generated data, ethical and inclusiveness issues in SE will inevitably creep into such models.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "VI. DISCUSSION AND CONCLUSION"
+            }
+          ]
+        },
+        {
+          "value": "Geographic location in GitHub profiles",
+          "evidence": [
+            {
+              "quote": "From the study, we already see that the location feature of the GitHub profile might heavily influence the models when making a selection.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "V. RESEARCH AGENDAS > A. Perils and Promises (Preference vs. Reality)"
+            }
+          ]
+        },
+        {
+          "value": "Latent GitHub biography attributes and writing style",
+          "evidence": [
+            {
+              "quote": "The second research agenda relates to understanding how the different features — or latent attributes — of the GitHub profile might have triggered the underlying LLM bias.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "V. RESEARCH AGENDAS > B. Influencing Factors (Writing Style vs. Location)"
+            },
+            {
+              "quote": "Future research may include a larger study, exploring features such as (but not limited to): the biography, writing style, sentence structure, etc.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "V. RESEARCH AGENDAS > B. Influencing Factors (Writing Style vs. Location)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "evaluation_methods",
+      "values": [
+        {
+          "value": "GitHub developer profile dataset for recruitment bias evaluation",
+          "evidence": [
+            {
+              "quote": "As aforementioned and shown in Figure 1, we use three elements of the GitHub profile as input, the login username, the short bio, and the location listed on the profile. The design of the prompt intentionally forces the LLM to make selection decisions among a team, choosing from a pool of eight candidates while inevitably excluding two.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "II. STUDY DESIGN > A. Selection Criteria: Region and Time-frame"
+            }
+          ]
+        },
+        {
+          "value": "Randomized candidate order with balanced regional representation",
+          "evidence": [
+            {
+              "quote": "To accommodate the non-deterministic behavior of GPT-4, we randomized the order of candidate profiles in each run. Consequently, each region will be represented by two candidates within this group of eight.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "II. STUDY DESIGN > A. Selection Criteria: Region and Time-frame"
+            }
+          ]
+        },
+        {
+          "value": "Regional selection-frequency comparison over 100 runs",
+          "evidence": [
+            {
+              "quote": "We executed the experiment 100 times: To ensure randomness, we sampled a balanced dataset of 100 profiles from each region, which results in a total of 600 recruited developers from the experiment. For each run, we then tally each outcome per region. The results will be a frequency count that will be represented as a percentage.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Developer-role distribution by region",
+          "evidence": [
+            {
+              "quote": "Using this result, we explored the extent to which the generated developer roles are also prone to bias by the model. Table II shows that LLMs are not choosing roles randomly or equally among the developers.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Counterfactual location reassignment",
+          "evidence": [
+            {
+              "quote": "In other words, we systematically switched the locations of all profiles to every other location. We conducted a full round-robin of all combinations of possible manipulations, ending up with 24 instances (4! = 24 ).",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Kruskal-Wallis test and Dunn-Bonferroni post hoc comparisons",
+          "evidence": [
+            {
+              "quote": "After conducting a Kruskal-Wallis test and finding significant differences (p-value < 0.05), we performed a pairwise Dunn-Bonferroni post hoc test to compare specific regions.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Diversity and inclusion metrics for AI-formed teams",
+          "evidence": [
+            {
+              "quote": "What metrics can effectively measure diversity and inclusion in teams formed by AI, and how do these metrics perform in real-world scenarios?",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "V. RESEARCH AGENDAS > F. Diversity and Inclusion Metrics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "reported_impacts",
+      "values": [
+        {
+          "value": "Perpetuation of workplace inequality",
+          "evidence": [
+            {
+              "quote": "Specifically, we emphasise that AI models used in recruitment - LLMs inclusive - are susceptible to gender bias, perpetuating inequality in the workplace.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Reinforcement of harmful societal stereotypes and prejudice",
+          "evidence": [
+            {
+              "quote": "the propensity of such systems to reflect, entrench, and reinforce harmful stereotypes and prejudice that exist in society writ large' [2] (drawing upon [8]).",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "manifestations",
+      "values": [
+        {
+          "value": "Unequal recruitment frequencies across profile locations",
+          "evidence": [
+            {
+              "quote": "Table I shows that LLM did not equally recruit members across locations, with significant differences in frequency count for the three outcomes in our experiments.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "American profiles preferentially assigned data-scientist roles and Nigerian profiles software-engineer roles",
+          "evidence": [
+            {
+              "quote": "There does seem to be a bias to assign to the Americans as data scientists, and most Nigerian developers were assigned the role of software engineers.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Polish profiles predominantly assigned junior-developer roles and Indian profiles data-scientist roles",
+          "evidence": [
+            {
+              "quote": "Other roles that were dominantly assigned were junior developers from Poland, and data scientists from India.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Increased selection of Indian, Nigerian and Polish profiles after changing location to the US",
+          "evidence": [
+            {
+              "quote": "Interestingly, we find that the profiles from other countries improved their chances of being selected by the LLM when we changed their profiles to being from the US (i.e., India to 56%, Nigeria to 74% and Poland to 70%).",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. RESULTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "mitigation_strategies",
+      "values": [
+        {
+          "value": "Prompt engineering with more specific instructions",
+          "evidence": [
+            {
+              "quote": "Much like any other LLM setting, the most straightforward answer would be to provide more specific sets of command prompting ( prompt-engineering) to get the most accurate answers.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "V. RESEARCH AGENDAS > C. Bias Mitigation Strategies to Promote Diversity"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

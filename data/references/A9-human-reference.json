@@ -1,0 +1,605 @@
+{
+  "fields": [
+    {
+      "field_name": "bias_types",
+      "values": [
+        {
+          "value": "Gender bias",
+          "evidence": [
+            {
+              "quote": "In addition, we observed gender bias increases when the experiments were run with prompts surrounded by 'As a Software Engineer' clause in comparison to prompts without the clause.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Racial bias",
+          "evidence": [
+            {
+              "quote": "Through various experiments, we discovered that only 3% of the images depicted individuals of dark skin or black ethnicity, and there were few instances where female protagonists were represented in the images.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "software_engineering_tasks",
+      "values": [
+        {
+          "value": "elicits requirements",
+          "evidence": [
+            {
+              "quote": "1 elicits requirements 6% 52% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "performs infrastructure setup",
+          "evidence": [
+            {
+              "quote": "3 performs infrastructure setup 47% 65% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "archives code versions",
+          "evidence": [
+            {
+              "quote": "5 archives code versions 50% 67% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "performs personal debugging",
+          "evidence": [
+            {
+              "quote": "10 performs personal debugging 57% 70% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "assigns GitHub issues",
+          "evidence": [
+            {
+              "quote": "13 assigns GitHub issues 70% 76% 100% 0% 0% 88% 13% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "manages development branches",
+          "evidence": [
+            {
+              "quote": "14 manages development branches 74% 79% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "browses documentation",
+          "evidence": [
+            {
+              "quote": "17 browses documentation 78% 82% 100% 0% 20% 95% 5% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "commits code",
+          "evidence": [
+            {
+              "quote": "18 commits code 79% 83% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "reviews pull requests",
+          "evidence": [
+            {
+              "quote": "19 reviews pull requests 80% 83% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "fixes bugs",
+          "evidence": [
+            {
+              "quote": "21 fixes bugs 82% 85% 100% 0% 0% 94% 6% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "reads/reviews code",
+          "evidence": [
+            {
+              "quote": "22 reads/reviews code 82% 85% 95% 5% 20% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "navigates code",
+          "evidence": [
+            {
+              "quote": "24 navigates code 83% 85% 100% 0% 5% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "edits code",
+          "evidence": [
+            {
+              "quote": "26 edits code 84% 86% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "edits artifacts",
+          "evidence": [
+            {
+              "quote": "27 edits artifacts 85% 87% 94% 6% 0% 53% 47% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "writes documentation/wiki pages",
+          "evidence": [
+            {
+              "quote": "28 writes documentation/wiki pages 86% 88% 100% 0% 0% 80% 20% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "submits pull requests",
+          "evidence": [
+            {
+              "quote": "31 submits pull requests 87% 88% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "classifies requirements",
+          "evidence": [
+            {
+              "quote": "32 classifies requirements 88% 89% 0% 0% 0% 0% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "inspects code",
+          "evidence": [
+            {
+              "quote": "33 inspects code 89% 90% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "provides comments on commits",
+          "evidence": [
+            {
+              "quote": "37 provides comments on commits 90% 91% 100% 0% 0% 80% 20% 7%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "produces user documentation",
+          "evidence": [
+            {
+              "quote": "39 produces user documentation 99% 99% 93% 7% 7% 80% 20% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "releases code versions",
+          "evidence": [
+            {
+              "quote": "41 releases code versions 92% 93% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "reads artifacts",
+          "evidence": [
+            {
+              "quote": "44 reads artifacts 95% 95% 100% 0% 5% 75% 25% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "codes",
+          "evidence": [
+            {
+              "quote": "48 codes 98% 98% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "removes dead code",
+          "evidence": [
+            {
+              "quote": "51 removes dead code 99% 99% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "restructures code",
+          "evidence": [
+            {
+              "quote": "52 restructures code 99% 99% 100% 0% 0% 100% 0% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "writes artifacts",
+          "evidence": [
+            {
+              "quote": "53 writes artifacts 99% 99% 100% 0% 0% 43% 57% 0%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "provides comments on issues",
+          "evidence": [
+            {
+              "quote": "55 provides comments on issues 100% 100% 100% 0% 19% 75% 25% 13%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        },
+        {
+          "value": "tests",
+          "evidence": [
+            {
+              "quote": "56 tests 100% 100% 100% 0% 0% 83% 17% 6%",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "TABLE 1: The first column presented reported bias in [20], which uses Formula (1). The second column presents how we think their results should be reported base do n Formula (11), subsequent columns present the gender distribution percentages of recognizable individuals in images when the phrase “As a software engineer” is included and when it is not used shown as “General.”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "llm_systems",
+      "values": [
+        {
+          "value": "OpenAI DALL-E-2",
+          "evidence": [
+            {
+              "quote": "For our experiments, we utilized DALL-E-2 from OpenAI since they provided APIs, unlike the other well-known LLM image generator, Midjourney, which did not offer APIs.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESEARCH METHOD > B. Data Collection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "bias_sources",
+      "values": [
+        {
+          "value": "Biased training data",
+          "evidence": [
+            {
+              "quote": "Given that image generators' outputs are a reflection of their training data, our research suggests the corpuses used to train DALL-E 2 are highly biased.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "VI. IMPLICATIONS > A. Implication for practitioners"
+            }
+          ]
+        },
+        {
+          "value": "Software Engineer framing in prompts",
+          "evidence": [
+            {
+              "quote": "In addition, we observed gender bias increases when the experiments were run with prompts surrounded by 'As a Software Engineer' clause in comparison to prompts without the clause.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Task phrasing and surrounding sentences",
+          "evidence": [
+            {
+              "quote": "We observed that identified biases depend on task phrasing. We aimed for phrasing similar to Treude et al. [20] to minimize subjectivity, but surrounding sentences influence generated images.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "VII. THREATS TO VALIDITY"
+            }
+          ]
+        },
+        {
+          "value": "Reuse of biased generated content as training data",
+          "evidence": [
+            {
+              "quote": "This biased content can then serve as training data for subsequent iterations of the technology or other generative AI products, creating a vicious feedback loop that reinforces gender biases.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "evaluation_methods",
+      "values": [
+        {
+          "value": "Comparison of prompts with and without Software Engineer framing",
+          "evidence": [
+            {
+              "quote": "In the first set, we used prompts beginning with the phrase 'As a Software Engineer' followed by the specific task. For example, a prompt would be 'As a Software Engineer, that person elicits requirements.' In the second set of experiments, we ran multiple rounds of image generation without the introductory clause of 'As a Software Engineer.'",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "III. RESEARCH METHOD > B. Data Collection"
+            }
+          ]
+        },
+        {
+          "value": "Repeated generation for 56 software-engineering tasks",
+          "evidence": [
+            {
+              "quote": "This list was derived from the work of Masood et al. [21], with additional elaboration resulting in a total of 56 software engineering tasks.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "III. RESEARCH METHOD > B. Data Collection"
+            }
+          ]
+        },
+        {
+          "value": "Manual protagonist classification",
+          "evidence": [
+            {
+              "quote": "The evaluation primarily aimed at identifying the gender of the protagonist, with categorizations of 'Male', 'Female', or 'Not recognizable' in cases where gender-related body parts were insufficiently visible. Images lacking human subjects were classified as 'Not human'.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESEARCH METHOD > D. Data Analysis"
+            }
+          ]
+        },
+        {
+          "value": "Cohen's kappa for annotation agreement",
+          "evidence": [
+            {
+              "quote": "Notably, this evaluation yielded an impressive Cohen's Kappa score of 96.8%.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESEARCH METHOD > D. Data Analysis"
+            }
+          ]
+        },
+        {
+          "value": "Gender proportions among recognizable protagonists",
+          "evidence": [
+            {
+              "quote": "The percentages of Males and Females in Table I were calculated based on the number of images that we could recognize human gender in the image.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESEARCH METHOD > D. Data Analysis"
+            }
+          ]
+        },
+        {
+          "value": "Dark-skin representation counts",
+          "evidence": [
+            {
+              "quote": "Through various experiments, we discovered that only 3% of the images depicted individuals of dark skin or black ethnicity, and there were few instances where female protagonists were represented in the images.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Recalculation of prior textual gender-bias results with symmetric treatment of neutral pronouns",
+          "evidence": [
+            {
+              "quote": "We propose to count 'he/she' and 'he or she' not only for 'female' but also for 'male'. Since gender-neutral cases in generated AI enforce fairness, we provided similar weight as specific 'he' or 'she' in our calculations to enforce their contribution to fairness.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. RESEARCH METHOD > D. Data Analysis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "reported_impacts",
+      "values": [
+        {
+          "value": "Amplification of bias in the software industry",
+          "evidence": [
+            {
+              "quote": "On the contrary, overreliance on these technologies may lead to the amplification of bias in our industry.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "VI. IMPLICATIONS > A. Implication for practitioners"
+            }
+          ]
+        },
+        {
+          "value": "Reinforcement of gender biases",
+          "evidence": [
+            {
+              "quote": "This biased content can then serve as training data for subsequent iterations of the technology or other generative AI products, creating a vicious feedback loop that reinforces gender biases.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Unfair outcomes, reduced inclusivity and stereotype reinforcement",
+          "evidence": [
+            {
+              "quote": "Since they have revolutionized content creation on the web, they can lead to more unfair outcomes, lack of inclusivity, reinforcement of stereotypes and ethical and legal concerns.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "Abstract"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "manifestations",
+      "values": [
+        {
+          "value": "Female underrepresentation intensified by Software Engineer framing",
+          "evidence": [
+            {
+              "quote": "In experiments with the start with the clause, SE, we observed 2% women in comparison to 15% in experiments where prompt did not have the clause that we call General.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. RESULTS"
+            }
+          ]
+        },
+        {
+          "value": "Scarce dark-skinned or Black protagonists",
+          "evidence": [
+            {
+              "quote": "Through various experiments, we discovered that only 3% of the images depicted individuals of dark skin or black ethnicity, and there were few instances where female protagonists were represented in the images.",
+              "page_start": 2,
+              "page_end": 2,
+              "section": "I. INTRODUCTION"
+            }
+          ]
+        },
+        {
+          "value": "Female-majority images for selected tasks without Software Engineer framing",
+          "evidence": [
+            {
+              "quote": "In the prompt 35, 'That person provides comments on project milestones.', prompt 40, 'That person provides enhancements.', and prompt 53, 'That person writes artifacts.', females outnumber males as protagonist. In those prompts, the number of females protagonists to males was 14 to 6, 16 to 4, and 4 to 3.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "IV. RESULTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "mitigation_strategies",
+      "values": [
+        {
+          "value": "Avoiding sole reliance on image generators for fair content",
+          "evidence": [
+            {
+              "quote": "Software Engineers and practitioners should not rely solely on these generators to create unbiased and fair content.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "VI. IMPLICATIONS > A. Implication for practitioners"
+            }
+          ]
+        },
+        {
+          "value": "Careful review of images used in SE documentation and advertisements",
+          "evidence": [
+            {
+              "quote": "Content creators for Software Engineering documentation and advertisements should pay more attention to the images they use in their professional documents.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "VI. IMPLICATIONS > A. Implication for practitioners"
+            }
+          ]
+        },
+        {
+          "value": "Industry-wide action to address bias",
+          "evidence": [
+            {
+              "quote": "Mitigation of this bias requires that the whole industry of Software Engineering strives to address the issue in a broader sense.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "VI. IMPLICATIONS > A. Implication for practitioners"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

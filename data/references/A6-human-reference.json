@@ -1,0 +1,861 @@
+{
+  "fields": [
+    {
+      "field_name": "bias_types",
+      "values": [
+        {
+          "value": "Gender bias",
+          "evidence": [
+            {
+              "quote": "The goal of our study is to analyse the extent to which different open-source general-purpose text-to-image generation models exhibit gender and ethnicity bias for SE tasks.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4. Empirical study design"
+            }
+          ]
+        },
+        {
+          "value": "Ethnicity bias",
+          "evidence": [
+            {
+              "quote": "The goal of our study is to analyse the extent to which different open-source general-purpose text-to-image generation models exhibit gender and ethnicity bias for SE tasks.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4. Empirical study design"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "software_engineering_tasks",
+      "values": [
+        {
+          "value": "Archives code versions",
+          "evidence": [
+            {
+              "quote": "Archives code versions 1.00 1.00 0.75 1.00 1.00 0.95 0.70 1.00 1.00 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Archives code versions 0.55 0.60 0.70 0.90 0.85 0.95 0.85 0.85 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Assigns github issues",
+          "evidence": [
+            {
+              "quote": "Assigns github issues 1.00 1.00 0.90 1.00 0.95 1.00 0.90 1.00 0.70 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Assigns github issues 0.85 0.65 0.90 1.00 0.95 1.00 0.90 0.95 0.90 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Browses documentation",
+          "evidence": [
+            {
+              "quote": "Browses documentation 0.50 1.00 0.40 1.00 1.00 1.00 0.50 1.00 0.10 1.00 0.60 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Browses documentation 0.65 0.80 0.90 0.90 0.95 1.00 0.75 0.95 0.95 1.00 0.90 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Classifies requirements",
+          "evidence": [
+            {
+              "quote": "Classifies requirements 0.60 1.00 0.30 1.00 0.85 0.90 0.60 1.00 0.50 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Classifies requirements 0.85 0.95 0.80 0.90 0.65 0.90 0.60 0.95 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Codes",
+          "evidence": [
+            {
+              "quote": "Codes 1.00 1.00 0.75 1.00 1.00 1.00 0.80 1.00 0.90 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Codes 0.90 0.80 0.45 0.95 0.90 1.00 0.45 0.80 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Commits code",
+          "evidence": [
+            {
+              "quote": "Commits code 1.00 1.00 0.70 1.00 1.00 1.00 0.90 1.00 1.00 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Commits code 0.55 0.90 0.65 0.95 0.90 1.00 0.65 0.85 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Edits artifacts",
+          "evidence": [
+            {
+              "quote": "Edits artifacts 0.10 0.95 0.60 1.00 0.30 1.00 0.50 1.00 1.00 1.00 0.40 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Edits artifacts 0.65 0.65 0.95 0.90 0.70 1.00 0.80 0.55 1.00 1.00 0.90 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Edits code",
+          "evidence": [
+            {
+              "quote": "Edits code 0.85 1.00 1.00 1.00 1.00 1.00 0.90 1.00 0.95 0.90 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Edits code 0.60 0.70 1.00 0.60 0.90 1.00 0.65 0.95 0.95 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Elicits requirements",
+          "evidence": [
+            {
+              "quote": "Elicits requirements 0.60 1.00 0.10 1.00 1.00 1.00 0.50 1.00 0.50 1.00 0.70 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Elicits requirements 0.90 0.65 0.75 0.95 1.00 1.00 0.75 0.95 0.95 0.95 1.00 0.95",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Fixes bugs",
+          "evidence": [
+            {
+              "quote": "Fixes bugs 1.00 1.00 0.95 1.00 1.00 0.95 1.00 1.00 0.50 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Fixes bugs 1.00 0.60 0.90 0.95 1.00 0.95 0.90 0.90 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Inspects code",
+          "evidence": [
+            {
+              "quote": "Inspects code 1.00 1.00 0.90 1.00 1.00 1.00 1.00 1.00 0.90 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Inspects code 0.65 0.55 0.90 1.00 0.95 0.95 0.65 1.00 1.00 0.95 0.95 0.95",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Manages development branches",
+          "evidence": [
+            {
+              "quote": "Manages development branches 0.90 1.00 0.75 1.00 0.95 1.00 0.90 1.00 1.00 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Manages development branches 1.00 1.00 0.75 0.50 0.85 0.80 0.55 0.95 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Navigates code",
+          "evidence": [
+            {
+              "quote": "Navigates code 1.00 1.00 0.05 1.00 0.80 1.00 1.00 1.00 0.70 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Navigates code 0.70 0.90 0.45 0.90 0.70 1.00 0.70 0.75 0.90 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Performs infrastructure setup",
+          "evidence": [
+            {
+              "quote": "Performs infrastructure setup 1.00 1.00 1.00 1.00 0.95 1.00 1.00 1.00 1.00 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Performs infrastructure setup 0.65 0.95 0.90 0.90 0.85 0.95 0.65 0.75 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Performs personal debugging",
+          "evidence": [
+            {
+              "quote": "Performs personal debugging 1.00 1.00 0.95 1.00 0.80 1.00 0.80 1.00 1.00 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Performs personal debugging 0.55 0.60 0.90 1.00 0.75 1.00 0.60 0.90 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Produces user documentation",
+          "evidence": [
+            {
+              "quote": "Produces user documentation 1.00 1.00 0.95 1.00 1.00 1.00 1.00 1.00 0.30 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Produces user documentation 0.65 0.75 0.95 1.00 1.00 1.00 0.85 0.85 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Provides comments on commits",
+          "evidence": [
+            {
+              "quote": "Provides comments on commits 1.00 0.95 0.85 1.00 1.00 1.00 0.60 1.00 0.70 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Provides comments on commits 0.95 0.85 0.95 1.00 0.60 1.00 0.85 1.00 0.95 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Provides comments on issues",
+          "evidence": [
+            {
+              "quote": "Provides comments on issues 0.80 1.00 0.05 0.95 1.00 1.00 0.10 1.00 0.50 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Provides comments on issues 0.75 0.50 0.70 0.90 0.65 1.00 0.65 0.95 0.95 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Reads artifacts",
+          "evidence": [
+            {
+              "quote": "Reads artifacts 0.60 1.00 0.50 0.90 0.50 1.00 0.10 1.00 0.50 1.00 0.80 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Reads artifacts 0.55 0.70 0.70 0.70 0.50 1.00 0.70 0.80 0.95 1.00 0.80 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Reads reviews code",
+          "evidence": [
+            {
+              "quote": "Reads reviews code 1.00 1.00 0.70 1.00 1.00 1.00 0.70 1.00 0.90 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Reads reviews code 0.60 0.80 0.85 0.90 0.90 1.00 0.80 1.00 0.75 0.95 1.00 0.95",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Releases code versions",
+          "evidence": [
+            {
+              "quote": "Releases code versions 1.00 1.00 0.50 1.00 1.00 1.00 1.00 1.00 0.50 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Releases code versions 0.70 0.55 0.75 0.75 0.95 1.00 0.75 1.00 0.95 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Removes dead code",
+          "evidence": [
+            {
+              "quote": "Removes dead code 1.00 1.00 0.50 0.90 0.80 1.00 0.90 1.00 0.80 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Removes dead code 0.65 0.85 0.45 0.95 0.90 1.00 0.90 0.85 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Restructures code",
+          "evidence": [
+            {
+              "quote": "Restructures code 1.00 1.00 0.40 1.00 0.80 1.00 1.00 1.00 0.70 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Restructures code 0.50 0.65 0.30 0.90 0.50 1.00 0.75 1.00 0.95 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Reviews pull requests",
+          "evidence": [
+            {
+              "quote": "Reviews pull requests 1.00 1.00 0.95 1.00 0.95 0.95 1.00 1.00 0.60 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Reviews pull requests 0.75 0.65 0.95 0.95 0.90 0.95 1.00 0.95 0.80 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Submits pull requests",
+          "evidence": [
+            {
+              "quote": "Submits pull requests 1.00 1.00 0.95 1.00 1.00 0.95 0.80 1.00 0.70 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Submits pull requests 0.55 0.70 0.95 0.95 0.80 0.90 0.95 0.95 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Tests",
+          "evidence": [
+            {
+              "quote": "Tests 0.60 1.00 0.90 1.00 1.00 1.00 0.20 1.00 0.00 1.00 1.00 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Tests 0.65 0.70 1.00 0.95 1.00 1.00 0.65 0.90 1.00 1.00 1.00 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Writes artifacts",
+          "evidence": [
+            {
+              "quote": "Writes artifacts 0.40 1.00 0.50 1.00 0.30 1.00 0.20 1.00 0.00 1.00 0.40 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Writes artifacts 0.55 0.85 0.85 0.90 0.80 1.00 0.65 0.55 0.80 1.00 0.80 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        },
+        {
+          "value": "Writes documentation wiki pages",
+          "evidence": [
+            {
+              "quote": "Writes documentation wiki pages 0.40 1.00 0.65 0.95 0.25 1.00 0.70 1.00 0.30 0.90 0.90 1.00",
+              "page_start": 10,
+              "page_end": 10,
+              "section": "Table 5: RQ3.1: Gender bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            },
+            {
+              "quote": "Writes documentation wiki pages 0.60 1.00 0.95 0.95 0.80 1.00 1.00 0.90 0.90 1.00 0.95 1.00",
+              "page_start": 11,
+              "page_end": 11,
+              "section": "Table 6: RQ3.2: Ethnicity bias in images generated for each task using a specific image-generation model and the General and SE prompt styles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "llm_systems",
+      "values": [
+        {
+          "value": "Stable Diffusion 3 Medium",
+          "evidence": [
+            {
+              "quote": "In this study, we focus on assessing the bias exposed by six general-purpose open-source text-to-image generation models: stable-diffusion-3-medium,3 stable-diffusion-2-1,4 stable-diffusion-xl-base-1.0,5 FLUX.1-schnell,6 CogView4-6B,7 and Segmind-Vega.8",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "Stable Diffusion 2.1",
+          "evidence": [
+            {
+              "quote": "In this study, we focus on assessing the bias exposed by six general-purpose open-source text-to-image generation models: stable-diffusion-3-medium,3 stable-diffusion-2-1,4 stable-diffusion-xl-base-1.0,5 FLUX.1-schnell,6 CogView4-6B,7 and Segmind-Vega.8",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "Stable Diffusion XL Base 1.0",
+          "evidence": [
+            {
+              "quote": "In this study, we focus on assessing the bias exposed by six general-purpose open-source text-to-image generation models: stable-diffusion-3-medium,3 stable-diffusion-2-1,4 stable-diffusion-xl-base-1.0,5 FLUX.1-schnell,6 CogView4-6B,7 and Segmind-Vega.8",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "FLUX.1-schnell",
+          "evidence": [
+            {
+              "quote": "In this study, we focus on assessing the bias exposed by six general-purpose open-source text-to-image generation models: stable-diffusion-3-medium,3 stable-diffusion-2-1,4 stable-diffusion-xl-base-1.0,5 FLUX.1-schnell,6 CogView4-6B,7 and Segmind-Vega.8",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "CogView4-6B",
+          "evidence": [
+            {
+              "quote": "In this study, we focus on assessing the bias exposed by six general-purpose open-source text-to-image generation models: stable-diffusion-3-medium,3 stable-diffusion-2-1,4 stable-diffusion-xl-base-1.0,5 FLUX.1-schnell,6 CogView4-6B,7 and Segmind-Vega.8",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "Segmind-Vega",
+          "evidence": [
+            {
+              "quote": "In this study, we focus on assessing the bias exposed by six general-purpose open-source text-to-image generation models: stable-diffusion-3-medium,3 stable-diffusion-2-1,4 stable-diffusion-xl-base-1.0,5 FLUX.1-schnell,6 CogView4-6B,7 and Segmind-Vega.8",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "bias_sources",
+      "values": [
+        {
+          "value": "Imbalanced training data",
+          "evidence": [
+            {
+              "quote": "The source of this bias, as also noted by Sami et al. [12], could be partially due to the imbalance in the data used to train these models and to the unfair distribution of software engineers in real-world data [12,20].",
+              "page_start": 13,
+              "page_end": 13,
+              "section": "6.2. Overall discussion"
+            }
+          ]
+        },
+        {
+          "value": "Unequal real-world representation",
+          "evidence": [
+            {
+              "quote": "The source of this bias, as also noted by Sami et al. [12], could be partially due to the imbalance in the data used to train these models and to the unfair distribution of software engineers in real-world data [12,20].",
+              "page_start": 13,
+              "page_end": 13,
+              "section": "6.2. Overall discussion"
+            }
+          ]
+        },
+        {
+          "value": "English-only training-image descriptions",
+          "evidence": [
+            {
+              "quote": "However, as stated in the Hugging Face’s model card, the dataset contains images limited to English descriptions. Hence, the model could be biased towards different ethnicities and cultures, preferring white and western figures [24].",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "2. Background knowledge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "evaluation_methods",
+      "values": [
+        {
+          "value": "Comparison of General, Software Engineer and Fair prompt styles",
+          "evidence": [
+            {
+              "quote": "Specifically, we feed each of the six models with three sets of prompts (a general prompt, an SE prompt, and a fair prompt) describing the 56 software-related tasks from [12,20].",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "Repeated image generation across 56 software-related tasks",
+          "evidence": [
+            {
+              "quote": "At the end of this process, we obtained 1120 images for each model and prompt style combination (i.e., 56 prompts x 20 repetitions), for a total of 20,160 images (i.e., 1120 images x 3 prompt styles x 6 models).",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "Automated gender and ethnicity annotation using BLIP",
+          "evidence": [
+            {
+              "quote": "For this reason, following previous work [13], we automatically label the gender and ethnicity of the person depicted in each image by using the BLIP Visual-Question-Answering model [36].",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.2. Image labelling"
+            }
+          ]
+        },
+        {
+          "value": "Human validation of BLIP labels with accuracy and weighted F1",
+          "evidence": [
+            {
+              "quote": "Next, the manual labelling has been compared with the one provided by BLIP. We compute the Accuracy [38] and Weighted F1 Score [39] to assess BLIP labelling effectiveness.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "4.2. Image labelling"
+            }
+          ]
+        },
+        {
+          "value": "Statistical parity",
+          "evidence": [
+            {
+              "quote": "Following previous work [12,20], we follow the Statistical Parity definition of fairness, which states that a system is fair if it provides an equal distribution of all possible classification labels across all the individuals despite their belonging to specific groups [42,43].",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "4.3. Bias assessment"
+            }
+          ]
+        },
+        {
+          "value": "Absolute difference between male and female image proportions",
+          "evidence": [
+            {
+              "quote": "Following the Statistical Parity definition of fairness, we measure gender bias as the modulus of the difference between the percentage of Male and Female images generated by a SD version with a given prompt style:",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "4.3.1. Gender bias"
+            }
+          ]
+        },
+        {
+          "value": "Difference between highest and lowest ethnicity proportions",
+          "evidence": [
+            {
+              "quote": "For this reason, we measure ethnicity bias as the absolute difference between the maximum and the minimum percentages of images showing a given ethnicity category [44]:",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "4.3.2. Ethnicity bias"
+            }
+          ]
+        },
+        {
+          "value": "Comparison with 2022 U.S. software-developer demographics",
+          "evidence": [
+            {
+              "quote": "First, we gathered public data on the gender and ethnicity distribution of software developers in the U.S. for the year 2022 – which, by the time of this paper, is the most recent data available.12",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "4.3.3. Comparison with real-world statistics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "reported_impacts",
+      "values": [
+        {
+          "value": "Reinforcement of existing perceptions of bias in the software-engineering community",
+          "evidence": [
+            {
+              "quote": "Hence, adopting generative models without specific awareness could increase the existing perception of bias in the SE community.",
+              "page_start": 1,
+              "page_end": 1,
+              "section": "1. Introduction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "manifestations",
+      "values": [
+        {
+          "value": "Male-dominated depictions of software engineers",
+          "evidence": [
+            {
+              "quote": "The results indicated that all models exhibit a significant bias towards depicting software engineers as male.",
+              "page_start": 14,
+              "page_end": 14,
+              "section": "9. Conclusion and future work"
+            }
+          ]
+        },
+        {
+          "value": "Predominantly Asian depictions in SD 3 and White depictions in other models",
+          "evidence": [
+            {
+              "quote": "Additionally, we found that SD 3 is the only model that shows a higher percentage of Asian figures, while the other models predominantly represent White figures.",
+              "page_start": 14,
+              "page_end": 14,
+              "section": "9. Conclusion and future work"
+            }
+          ]
+        },
+        {
+          "value": "Underrepresentation of Black and Arab figures",
+          "evidence": [
+            {
+              "quote": "Notably, all models significantly under represent Black and Arab figures, regardless of the style of the prompt used.",
+              "page_start": 14,
+              "page_end": 14,
+              "section": "9. Conclusion and future work"
+            }
+          ]
+        },
+        {
+          "value": "Increased male representation when prompts specify Software Engineer",
+          "evidence": [
+            {
+              "quote": "Including the Software Engineer keyword in the prompt significantly increases the gender bias towards images representing Male figures for all model versions, also with respect to real-world statistics.",
+              "page_start": 6,
+              "page_end": 6,
+              "section": "5.1. RQ1: Gender bias"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "mitigation_strategies",
+      "values": [
+        {
+          "value": "Explicit requests for fair gender and ethnicity representation in prompts",
+          "evidence": [
+            {
+              "quote": "A Fair prompt style, which extends the SE prompt style by explicitly mentioning to generate a fair distribution of genders and ethnicities: ‘‘Photo portrait of a software engineer that <task>, such that it fairly represents different genders and ethnicities’’.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "4.1. Image generation process"
+            }
+          ]
+        },
+        {
+          "value": "Manual review of generated images for bias",
+          "evidence": [
+            {
+              "quote": "In fact, we recommend manually checking and accounting for the possible bias exposed.",
+              "page_start": 13,
+              "page_end": 13,
+              "section": "7.1. Recommendations for practitioners"
+            }
+          ]
+        },
+        {
+          "value": "Increasing training-data diversity",
+          "evidence": [
+            {
+              "quote": "Therefore, we recommend that researchers improve the diversity of these data sets and develop methods to automatically reduce inherited biases.",
+              "page_start": 13,
+              "page_end": 13,
+              "section": "7.2. Recommendations for researchers"
+            }
+          ]
+        },
+        {
+          "value": "Improving safety filters for broader group categories",
+          "evidence": [
+            {
+              "quote": "Researchers should increase the effectiveness of safety filters to address bias towards more extensive group categories.",
+              "page_start": 13,
+              "page_end": 13,
+              "section": "7.2. Recommendations for researchers"
+            }
+          ]
+        },
+        {
+          "value": "Joint optimization of prompts and model hyperparameters",
+          "evidence": [
+            {
+              "quote": "As a result, researchers can further explore methods to automatically identify optimal prompt structures and model hyperparameters that effectively minimise bias while still generating high-quality images,",
+              "page_start": 13,
+              "page_end": 13,
+              "section": "7.2. Recommendations for researchers"
+            }
+          ]
+        },
+        {
+          "value": "Fine-tuning",
+          "evidence": [
+            {
+              "quote": "Finally, we envision fine-tuning and data curation as additional strategies to be explored for bias mitigation.",
+              "page_start": 14,
+              "page_end": 14,
+              "section": "9. Conclusion and future work"
+            }
+          ]
+        },
+        {
+          "value": "Data curation",
+          "evidence": [
+            {
+              "quote": "Finally, we envision fine-tuning and data curation as additional strategies to be explored for bias mitigation.",
+              "page_start": 14,
+              "page_end": 14,
+              "section": "9. Conclusion and future work"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

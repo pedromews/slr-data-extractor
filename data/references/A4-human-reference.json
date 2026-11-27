@@ -1,0 +1,201 @@
+{
+  "fields": [
+    {
+      "field_name": "bias_types",
+      "values": []
+    },
+    {
+      "field_name": "software_engineering_tasks",
+      "values": [
+        {
+          "value": "UML class diagram generation",
+          "evidence": [
+            {
+              "quote": "In this paper, the authors assess the ability of LLM agents to generate UML class diagrams within the context of requirements modeling in software engineering.",
+              "page_start": 3,
+              "page_end": 3,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        },
+        {
+          "value": "Requirements definition",
+          "evidence": [
+            {
+              "quote": "Students may use prompts to define problems and requirements, while AI systems generate models from those prompts, thereby forming the foundation of the developed software. Programming built upon such models will be more susceptible to bias than ever before.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "IV. RESULTS AND DISCUSSION > A. Ethical Risks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "llm_systems",
+      "values": []
+    },
+    {
+      "field_name": "bias_sources",
+      "values": [
+        {
+          "value": "Training data",
+          "evidence": [
+            {
+              "quote": "One of the main challenges is the potential for biases in the AI's responses, which can arise from the data the model was trained on.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        },
+        {
+          "value": "Personalized interaction histories",
+          "evidence": [
+            {
+              "quote": "Typically, generative AI tools establish for every individual user a particular context and way to response through the interaction history. Thus, it is difficult to set up equal conditions for all students",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        },
+        {
+          "value": "Demographic cues in prompts",
+          "evidence": [
+            {
+              "quote": "For example, is has been demonstrated that first names in prompts acting as demographic cues can significantly influence ethical decision-making by LLMs",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "IV. RESULTS AND DISCUSSION > D. Ethical Dimensions of GenAI in Software Modeling Education"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "evaluation_methods",
+      "values": []
+    },
+    {
+      "field_name": "reported_impacts",
+      "values": [
+        {
+          "value": "Influence on students' thinking",
+          "evidence": [
+            {
+              "quote": "In contrast, with modeling, immediate runtime feedback is not always available, posing an even greater threat: biases may not only influence students' thinking but also propagate unnoticed into the developed software, ultimately affecting end results without being detected.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "IV. RESULTS AND DISCUSSION > A. Ethical Risks"
+            }
+          ]
+        },
+        {
+          "value": "Undetected propagation of bias into developed software",
+          "evidence": [
+            {
+              "quote": "In contrast, with modeling, immediate runtime feedback is not always available, posing an even greater threat: biases may not only influence students' thinking but also propagate unnoticed into the developed software, ultimately affecting end results without being detected.",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "IV. RESULTS AND DISCUSSION > A. Ethical Risks"
+            }
+          ]
+        },
+        {
+          "value": "Unequal learning conditions across students",
+          "evidence": [
+            {
+              "quote": "Typically, generative AI tools establish for every individual user a particular context and way to response through the interaction history. Thus, it is difficult to set up equal conditions for all students",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        },
+        {
+          "value": "Unequal accessibility or relevance of educational content",
+          "evidence": [
+            {
+              "quote": "They further analyze the impact of AI in education about inclusivity, as the content generated might not be equally accessible or relevant to all students,",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "manifestations",
+      "values": [
+        {
+          "value": "Unfair or unbalanced responses",
+          "evidence": [
+            {
+              "quote": "One of the main challenges is the potential for biases in the AI's responses, which can arise from the data the model was trained on. This can lead to unfair or unbalanced outputs, which may not represent diverse perspectives",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        },
+        {
+          "value": "Variation in responses",
+          "evidence": [
+            {
+              "quote": "Typically, generative AI tools establish for every individual user a particular context and way to response through the interaction history.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        },
+        {
+          "value": "Influenced ethical decisions",
+          "evidence": [
+            {
+              "quote": "For example, is has been demonstrated that first names in prompts acting as demographic cues can significantly influence ethical decision-making by LLMs",
+              "page_start": 5,
+              "page_end": 5,
+              "section": "IV. RESULTS AND DISCUSSION > D. Ethical Dimensions of GenAI in Software Modeling Education"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field_name": "mitigation_strategies",
+      "values": [
+        {
+          "value": "Flexible choices",
+          "evidence": [
+            {
+              "quote": "The lesson selection pathway offers users the flexibility to choose between retrieving a lesson from an Open Educational Resources (OER) database, crafting a lesson manually, or employing AI tools for lesson generation.",
+              "page_start": 4,
+              "page_end": 4,
+              "section": "III. PRIMARY STUDIES"
+            }
+          ]
+        },
+        {
+          "value": "Structured ethical reflection",
+          "evidence": [
+            {
+              "quote": "We advocate for a more intentional and structured integration of ethical reflection into AI-supported modeling education. This means not only raising awareness among students and educators but also embedding ethical considerations directly into curricula, tools, and assessment frameworks.",
+              "page_start": 7,
+              "page_end": 7,
+              "section": "VI. CONCLUSIONS"
+            },
+            {
+              "quote": "From issues of fairness, bias, and inclusion to questions around cognitive impact, authorship, and sustainability, these dimensions are either minimally addressed or completely overlooked.",
+              "page_start": 7,
+              "page_end": 7,
+              "section": "VI. CONCLUSIONS"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

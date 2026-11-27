@@ -98,11 +98,13 @@ class ExtractionPipeline:
                     extra_body={'top_k': self.config['sampling_top_k'], 'min_p': self.config['min_p'],
                                 'repetition_penalty': self.config['repetition_penalty']})
         if self.constrained_generation:
-            # Some grammar backends full-match JSON Schema patterns. Preserve
-            # the nonblank-value rule without restricting values to one character.
+            # XGrammar 0.1.25 mishandles patterns and string lengths with escapes.
+            # Enforce nonempty/nonblank values after generation, not in the grammar.
             # Keep the prompt schema and post-generation validator unchanged.
             decoding_schema = deepcopy(output_schema)
-            decoding_schema['$defs']['SelectedValue']['properties']['value']['pattern'] = r"[\s\S]*\S[\s\S]*"
+            value_schema = decoding_schema['$defs']['SelectedValue']['properties']['value']
+            value_schema.pop('pattern', None)
+            value_schema.pop('minLength', None)
             request['response_format']['json_schema']['schema'] = decoding_schema
         else:
             request.pop('response_format', None)

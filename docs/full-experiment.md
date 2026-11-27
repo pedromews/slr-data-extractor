@@ -65,3 +65,7 @@ The separate development profile `config/models/mistral-nemo-12b-awq-compact-jso
 The repository schema is now `4.8-mvp`, adding only `implication` to the reported_impacts keywords. It does not change the field definition. The existing `final-corpus-v2` and its manifests remain unchanged and contain `4.7-mvp` without this keyword. The launcher reads the corpus schema snapshot, not the current repository schema, so pulling this update does not change the prompts for an existing or new run using that corpus.
 
 Keep existing experiment metadata and outputs intact. To use the added keyword in model requests, create an explicitly versioned corpus with the new schema and use it consistently across models. Do not edit corpus hashes or overwrite a frozen schema to retrofit the change. The human-reference revisions and specialist approvals are recorded separately in `docs/evaluation/human-reference-review-decisions.md`; reference data are not model inputs.
+
+## Constraint-compiler fix after v2 diagnostics
+
+The follow-up change removes `pattern` and `minLength` only from the decoding schema's extracted-value string. The prompt and post-generation validation remain unchanged. Offline evidence and limitations are recorded in `docs/final-execution.md`. Do not change or resume the existing v1/v2 runs under the new code, and do not treat this fix as having passed model generation. The next generation diagnostic requires separate authorization and a new run directory.

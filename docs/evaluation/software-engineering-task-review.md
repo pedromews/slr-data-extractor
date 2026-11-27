@@ -2,15 +2,15 @@
 
 ## Current reference contents
 
-After Letícia confirmed the selection on 2026-11-25, A6, A7, and A9 each contain the same 28 tasks. Each reference preserves its own article order, wording, and supporting evidence. The 17 tasks previously marked “Maybe remove” were removed along with the 11 generic activities already excluded from A6 and A9. A7 was reduced from 56 to 28 tasks.
+After the confirmations on 2026-11-25 and 2026-11-27, A6, A7, A9, and A10 each contain the same 28 tasks. Each reference preserves its own article order, wording, and supporting evidence. The 17 tasks previously marked “Maybe remove” were removed along with the 11 generic activities already excluded from A6 and A9. A7 was reduced from 56 to 28 tasks.
 
-The same 28-task selection was confirmed for A10, but its reference has not been changed in this update because A10 will be addressed separately. It still contains 45 tasks.
+A10 was reduced from 45 to the agreed 28 tasks on 2026-11-27, preserving the wording, order, and evidence of all retained entries.
 
 ## Rationale for the decisions
 
-The schema requires a software engineering activity whose relation to bias or fairness is investigated or discussed. Activities depicted in generated images also qualify. The agreed selection retains the 28 entries previously marked “Kept”; the remaining 28 are excluded. The table records the final status for A6, A7, and A9 and preserves the earlier review rationale for context. Excluded entries formerly marked “Maybe remove” are identified explicitly.
+The schema requires a software engineering activity whose relation to bias or fairness is investigated or discussed. Activities depicted in generated images also qualify. The agreed selection retains the 28 entries previously marked “Kept”; the remaining 28 are excluded. The table records the final status for A6, A7, A9, and A10 and preserves the earlier review rationale for context. Excluded entries formerly marked “Maybe remove” are identified explicitly.
 
-| Task | A6, A7, A9 | Reason |
+| Task | A6, A7, A9, A10 | Reason |
 | --- | --- | --- |
 | Accepts changes | Removed | Excluded from the agreed 28-task selection. Initial review rationale: Accepting changes was interpreted as part of software change management. The label itself is broad. |
 | Archives code versions | Kept | Preserving code versions is part of software configuration management. |
@@ -69,9 +69,9 @@ The schema requires a software engineering activity whose relation to bias or fa
 | Writes documentation wiki pages | Kept | Interpreted as writing software or project documentation. |
 | Writes emails | Removed | Writing emails alone does not identify a specific software engineering activity. |
 
-## Remaining application
+## Application status
 
-- Apply the confirmed 28-task selection to A10 when reviewing that article separately.
+The confirmed selection has been applied to all four human references. No task-selection decision remains pending for these articles.
 
 ## Source files
 

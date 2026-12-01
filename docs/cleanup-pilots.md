@@ -47,3 +47,22 @@ PYTHONPATH=src "$SCRATCH/slr-client-venv/bin/python" scripts/summarize_cleanup_p
 ```
 
 This writes `comparison.json` and standard `result.json` files for complete article branches only. It marks partial branches as incomplete and preserves the original failure records.
+
+## Reviewer prompt comparison
+
+`scripts/run_reviewer_prompt_pilots.py` compares the supplied short reviewer prompt with a stricter eligibility-and-support prompt. Both receive the same frozen values, field definitions, cited evidence, full cited chunks, response schema, and retained Qwen inference settings. Only the system prompt differs. The original reviewer and extraction prompts remain unchanged.
+
+The runner reviews all A1/A8 values, prioritizing the software engineering tasks from both articles. It performs neither extraction nor consolidation. Recorded workbook judgments never enter model requests. `uncertain`, failed, and unavailable reviews preserve the original value. Only validated `remove` decisions filter separate derived copies. Raw responses, reasoning, requests, and decisions remain available for inspection.
+
+```sh
+PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_reviewer_prompt_pilots.py \
+  --inputs runs/cleanup-pilot-inputs-001 \
+  --previous-ledger runs/cleanup-qwen-001/review-ledger.json \
+  --run-dir runs/reviewer-prompts-qwen-001 --prepare-only
+
+PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_reviewer_prompt_pilots.py \
+  --run-dir runs/reviewer-prompts-qwen-001 --resume \
+  --server-log-dir runs/server-reviewer-prompts-qwen-001 --max-new-calls 6
+```
+
+After inspecting the bounded check, resume without the call limit. Reusing saved calls does not regenerate them. `comparison.md` shows every SE-task decision and justification, and `comparison.json` counts decisions against recorded value and evidence judgments. These are pilot diagnostics, not final extraction precision/recall. A removal for missing grounding can be appropriate even if a value was judged correct elsewhere in the article. `prompts.json` preserves both exact prompts, including the supplied prompt's tension between removing unsupported values and marking weak evidence uncertain.

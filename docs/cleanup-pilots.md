@@ -38,3 +38,12 @@ PYTHONPATH=src "$SCRATCH/slr-client-venv/bin/python" scripts/run_cleanup_pilots.
 ```
 
 Inspect the saved responses, then resume with the same command without the call limit. The request cache prevents regenerating completed or failed calls. Use a new run for changed code, prompts or inputs. A request interrupted before delivery can be verified is recorded as interrupted and is never resent silently.
+
+If generation stops before all branches finish, export completed branches without further model requests:
+
+```sh
+PYTHONPATH=src "$SCRATCH/slr-client-venv/bin/python" scripts/summarize_cleanup_pilots.py \
+  --run-dir runs/cleanup-qwen-001
+```
+
+This writes `comparison.json` and standard `result.json` files for complete article branches only. It marks partial branches as incomplete and preserves the original failure records.

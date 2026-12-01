@@ -123,5 +123,38 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(result['reference_ids_with_retained_correct_source'],['H1'])
         self.assertNotIn('precision',result)
 
+    def test_full_runner_writes_all_paired_views_without_extraction(self):
+        from slr_data_extraction.execution.audit import write_json
+        class FakeCalls:
+            config=self.config
+            def invoke(self,req,validator,purpose):
+                payload=json.loads(req['messages'][1]['content'])
+                if purpose=='review':
+                    decision={'decision':'retain','basis':'no_clear_error','passage_ids':['P01'],'reason':'Keep'}
+                else:
+                    decision={'groups':[{'value':v['value'],'item_ids':[v['item_id']],'reason':'Distinct'}
+                                        for v in payload['candidates']]}
+                return {'status':'completed','call_id':str(abs(hash(json.dumps(req,sort_keys=True)))),
+                        'decision':validator(decision),'generation_calls':0}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);inputs=root/'inputs';inputs.mkdir()
+            write_json(inputs/'schema.json',{'fields':[self.field]})
+            labels={'items':{}}
+            for sid in ['A1','A8']:
+                nodes=[node(f'{sid}-L0001','Gender'),node(f'{sid}-L0002','Race')]
+                values=[{'value':n['value'],'evidence':n['evidence']} for n in nodes]
+                write_json(inputs/f'{sid}-result.json',{'fields':[{'field_name':'bias_types','values':values}]})
+                write_json(inputs/f'{sid}-chunks.json',[{'chunk_id':'chunk-0001','text':'Gender and race.'}])
+                for n in nodes:labels['items'][n['id']]={'correctness':'correto','reference_ids':[],
+                    'duplicate_ids':[],'value':n['value']}
+            write_json(inputs/'review-labels.json',labels)
+            state={'group_sizes':[2,3],'cross_rounds':2}
+            runner.execute(root,state,FakeCalls())
+            result=runner.load(root/'comparison.json')
+            self.assertEqual(len(result),6)
+            self.assertEqual(state['generation_calls'],0)
+            self.assertEqual(state['status'],'completed')
+            self.assertTrue(all(record['output_values']==2 for variant in result.values() for record in variant.values()))
+
 
 if __name__=='__main__':unittest.main()

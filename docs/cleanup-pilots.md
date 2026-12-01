@@ -66,3 +66,13 @@ PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_reviewer_p
 ```
 
 After inspecting the bounded check, resume without the call limit. Reusing saved calls does not regenerate them. `comparison.md` shows every SE-task decision and justification, and `comparison.json` counts decisions against recorded value and evidence judgments. These are pilot diagnostics, not final extraction precision/recall. A removal for missing grounding can be appropriate even if a value was judged correct elsewhere in the article. `prompts.json` preserves both exact prompts, including the supplied prompt's tension between removing unsupported values and marking weak evidence uncertain.
+
+## Ten-article combined execution
+
+`run_combined_corpus.py` applies the adopted distinct-concept extraction prompt, consecutive two-chunk batches, strict single-value review, and semantic grouping (up to ten candidates and two cross-group rounds) to A1--A10. It uses the frozen corpus and retained Qwen profile, preserves all stage requests and responses, and exports each article as soon as all of its fields finish. Failed/uncertain reviews and failed grouping calls retain their inputs with failure flags. There are no automatic retries or response repairs.
+
+Prepare with `--run-dir runs/final-qwen-combined-v1 --prepare-only`; the defaults select all ten studies. Preparation checks every article's frozen chunk coverage and makes no model requests. `--studies` selects a smaller fresh experiment. On resume, the saved study order and frozen inputs determine the run.
+
+Before starting the fresh corpus run, `check_combined_pilot.py --pilot runs/combined-qwen-001 --prepared-run runs/final-qwen-combined-v1` checks complete A1/A8 exports, every extraction/review/grouping stage, and agreement of source articles, schema, prompts, and model settings. It rejects incomplete stages and recorded failures. This is an execution gate, not evidence of semantic correctness or improved precision/recall.
+
+A launcher may sequence the saved pilot, the read-only gate, and the fresh ten-article run in one tmux session. Gate failure must leave the fresh run prepared without starting generation. Final A1/A8 requests are fresh; development-pilot outputs are not substituted for final corpus results.

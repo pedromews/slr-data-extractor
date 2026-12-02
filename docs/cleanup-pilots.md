@@ -76,3 +76,11 @@ Prepare with `--run-dir runs/final-qwen-combined-v1 --prepare-only`; the default
 Before starting the fresh corpus run, `check_combined_pilot.py --pilot runs/combined-qwen-001 --prepared-run runs/final-qwen-combined-v1` checks complete A1/A8 exports, every extraction/review/grouping stage, and agreement of source articles, schema, prompts, and model settings. It rejects incomplete stages and recorded failures. This is an execution gate, not evidence of semantic correctness or improved precision/recall.
 
 A launcher may sequence the saved pilot, the read-only gate, and the fresh ten-article run in one tmux session. Gate failure must leave the fresh run prepared without starting generation. Final A1/A8 requests are fresh; development-pilot outputs are not substituted for final corpus results.
+
+## Output-budget validation after the first combined pilot
+
+The original combined A1/A8 pilot preserved two failures at the 4,096-token output cap: A8 bias_sources extraction batch 2 and one bias_sources cross-group merge. Separate diagnostics replayed those exact requests with only max_tokens changed to 5,120. Both returned validated responses, but consumed fewer than 4,096 tokens, so the reruns do not establish that the cap alone caused the difference.
+
+A tokenizer-only check across all 1,328 extraction requests found 36 requests exceeding the original 8,192-token context with 4,096 output tokens reserved, or 75 with 5,120 reserved. The largest input was 5,067 tokens. `qwen3-14b-awq-combined-12k.json` therefore uses a 12,288-token context and 5,120-token output allowance while preserving the checkpoint, revision, prompts, chunking, two-chunk batches, thinking mode, seed, and other decoding settings. This leaves every checked extraction request within budget. Review and grouping requests remain checked when constructed.
+
+The larger-budget profile requires a fresh A1/A8 end-to-end validation and a fresh final corpus directory. Do not rewrite the original failed responses or mark the earlier pilot as clean. The read-only pilot gate must compare the new pilot and final run under the same recorded profile before corpus generation starts. Revalidate budgets against the live 12,288-token server. Update the monograph configuration table to match the selected profile when reporting the revised experiments.

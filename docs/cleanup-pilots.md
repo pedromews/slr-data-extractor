@@ -84,3 +84,22 @@ The original combined A1/A8 pilot preserved two failures at the 4,096-token outp
 A tokenizer-only check across all 1,328 extraction requests found 36 requests exceeding the original 8,192-token context with 4,096 output tokens reserved, or 75 with 5,120 reserved. The largest input was 5,067 tokens. `qwen3-14b-awq-combined-12k.json` therefore uses a 12,288-token context and 5,120-token output allowance while preserving the checkpoint, revision, prompts, chunking, two-chunk batches, thinking mode, seed, and other decoding settings. This leaves every checked extraction request within budget. Review and grouping requests remain checked when constructed.
 
 The larger-budget profile requires a fresh A1/A8 end-to-end validation and a fresh final corpus directory. Do not rewrite the original failed responses or mark the earlier pilot as clean. The read-only pilot gate must compare the new pilot and final run under the same recorded profile before corpus generation starts. Revalidate budgets against the live 12,288-token server. Update the monograph configuration table to match the selected profile when reporting the revised experiments.
+
+## Generic checklist reviewer pilot
+
+`run_checklist_reviewer_pilot.py` compares the existing strict reviewer with a generic four-check reviewer: field fit, scope, attribution, and source support. The model supplies separate judgments; Python derives removal for an established disqualification or contradiction, uncertainty for unresolved/partial cases, and retention when all applicable checks pass. Not-applicable results are allowed only for scope and attribution. Invalid or unavailable reviews preserve the candidate. No extraction or deduplication is performed.
+
+The default diagnostic sample selects 24 saved A1/A8 candidates, balanced across the three recorded correctness classes and spread across fields and articles. Both variants receive identical full evidence, cited-chunk context, definitions, and model settings. Labels are used for sampling and evaluation only. The current sample has eight correct, eight partially correct, and eight incorrect candidates, giving 48 planned review requests. The evidence cap and context-packing changes are deliberately excluded from this comparison. This pilot does not change the production prompts, merge policy, or paused corpus runner.
+
+```sh
+PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_checklist_reviewer_pilot.py \
+  --inputs runs/reviewer-prompts-qwen-001/inputs \
+  --config config/models/qwen3-14b-awq-combined-12k.json \
+  --run-dir runs/checklist-reviewer-001 --sample-size 24 --prepare-only
+
+PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_checklist_reviewer_pilot.py \
+  --run-dir runs/checklist-reviewer-001 --resume \
+  --server-log-dir runs/server-qwen-combined-12k-NEW --max-new-calls 8
+```
+
+Use the actual directory of a healthy server launched with the matching profile. Preparation makes no model requests. After inspecting the bounded smoke check, resume without the call limit to complete the paired comparison. Requests, responses, check-level reasons, derived decisions, and token usage are saved separately from the original extractions. `comparison.json` reports decisions against recorded value/evidence judgments, removals of correct values with complete evidence, and disagreements between variants; these are pilot diagnostics rather than final extraction metrics. Failed requests are not retried or repaired.

@@ -69,3 +69,11 @@ Keep existing experiment metadata and outputs intact. To use the added keyword i
 ## Constraint-compiler fix after v2 diagnostics
 
 The follow-up change removes `pattern` and `minLength` only from the decoding schema's extracted-value string. The prompt and post-generation validation remain unchanged. Offline evidence and limitations are recorded in `docs/final-execution.md`. Do not change or resume the existing v1/v2 runs under the new code, and do not treat this fix as having passed model generation. The next generation diagnostic requires separate authorization and a new run directory.
+
+## Accepted generic reviewer for new combined runs (2026-12-03)
+
+`run_selected_review_corpus.py` now uses protocol `selected-review-corpus-v2`: the accepted generic strict reviewer in `scripts/strict_reviewer.py`, including the measurement/intervention example. It returns `decision`, `reason`, and `passage_ids`; the checklist is no longer the reviewer for this runner. Selection of up to five source spans, exact tokenizer checks, preservation of uncertain or failed candidates, and the deduplication procedure are unchanged. Each run freezes the prompt and helper hashes.
+
+Use a new run directory. Existing checklist and combined runs retain their original prompts and must use their matching frozen runners for continuation. The comparison pilots and `run_combined_corpus.py` were not changed.
+
+The accepted prompt was tested on 48 recorded A1/A8 values (24 earlier diagnostic cases and 24 additional class-balanced cases), using 72 new requests and 24 saved baseline responses. Incorrect values removed changed from 7/16 to 8/16; correct values removed remained 2/16; partially correct values removed remained 4/16. The additional 24 cases showed no increase in incorrect values caught. These are prompt diagnostics against recorded value judgments, not final extraction metrics. Raw requests and responses are preserved in PCAD run `runs/reviewer-generic-example-tupi3-001` and its downloaded backup.

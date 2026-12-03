@@ -13,7 +13,7 @@ from openai import OpenAI
 
 from slr_data_extraction.pipeline import ExtractionPipeline, SYSTEM_PROMPT
 from slr_data_extraction.pilots import PilotPipeline, PILOT_PROMPT
-from slr_data_extraction.cleanup import original_node, group_request, apply_groups, consolidate_field
+from slr_data_extraction.cleanup import GROUP_PROMPT, original_node, group_request, apply_groups, consolidate_field
 from slr_data_extraction.chunking.evidence_segments import build_catalog
 from slr_data_extraction.definitions.result_definition import FieldExtraction
 from slr_data_extraction.execution.audit import write_json
@@ -60,6 +60,8 @@ def main():
     parser.add_argument('--server-log-dir', type=Path, required=True)
     parser.add_argument('--minutes', type=float, default=20)
     parser.add_argument('--studies', nargs='+', choices=STUDIES, default=list(STUDIES))
+    parser.add_argument('--stop-after-article', choices=STUDIES,
+                        help='Stop after this article for inspection; resume without this option to continue')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
@@ -75,7 +77,7 @@ def main():
         for sid in args.studies:
             for kind in ('article', 'chunks'):
                 shutil.copyfile(args.corpus/f'{sid}-{kind}.json', root/'inputs'/f'{sid}-{kind}.json')
-        write_json(root/'prompts.json', {'extraction': PILOT_PROMPT, 'review': STRICT_REVIEW_PROMPT})
+        write_json(root/'prompts.json', {'extraction': PILOT_PROMPT, 'review': STRICT_REVIEW_PROMPT, 'deduplication': GROUP_PROMPT})
         write_json(root/'context-policy.json', CONTEXT_POLICY)
         shutil.copytree(ROOT/'src', root/'snapshot/src', ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(ROOT/'scripts', root/'snapshot/scripts', ignore=shutil.ignore_patterns('__pycache__'))
@@ -92,6 +94,8 @@ def main():
                  'policy': 'Distinct-concept extraction prompt; two original chunks per extraction request; accepted generic strict review with a measurement/intervention example on up to five relevant/diverse source spans with exact token-budget packing; grouping up to 10 with two cross rounds. Full original evidence is retained. No retries or repairs; failed/uncertain reviews retain values. Process complete articles in frozen study order, with SE tasks first within each article.'}
         write_json(root/'manifest.json', state)
     state = load(root/'manifest.json')
+    if args.stop_after_article and args.stop_after_article not in state['studies']:
+        parser.error('The inspection article must be included in the frozen study list')
     assert state['protocol'] == 'selected-review-corpus-v2', 'Use the matching runner for a frozen run'
     assert state['source_sha256'] == code_hash(), 'Source changed'
     for name, expected in state['scripts'].items():
@@ -205,6 +209,11 @@ def main():
                         write_json(root/'manifest.json', state)
                         export_complete_articles(root, pipeline, articles)
                         print('Finished field', review_sid, review_field.name, report, flush=True)
+                        if args.stop_after_article == review_sid and all(
+                                state['fields'].get(f'{review_sid}/{f.name}', {}).get('phase') == 'finished'
+                                for f in pipeline.review.fields):
+                            state.update(status='awaiting_article_check', stopped_after_article=review_sid)
+                            return
                 state['status'] = 'completed_with_errors' if any(not row['extraction_complete'] or row['review_failures'] or row['consolidation_failures'] for row in state['fields'].values()) else 'completed'
             except TimeLimit:
                 state['status'] = 'paused_at_time_limit'

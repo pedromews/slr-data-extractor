@@ -12,7 +12,7 @@ from slr_data_extraction.pilots import PilotPipeline
 
 
 class SelectedReviewCorpusTests(unittest.TestCase):
-    def run_example(self, base, fits=True, review_decision='retain'):
+    def run_example(self, base, fits=True, review_decision='retain', stop_after_article=None, resume_after_check=False):
         corpus, target = base/'corpus', base/'run'
         corpus.mkdir()
         config_path = ROOT/'config/models/qwen3-14b-awq-combined-12k.json'
@@ -54,10 +54,17 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                     'context_limit': config['max_model_len'], 'fits': fits}
         argv = ['run_selected_review_corpus.py', '--corpus', str(corpus), '--run-dir', str(target),
                 '--config', str(config_path), '--studies', 'A1', 'A8', '--server-log-dir', str(base/'server')]
+        if stop_after_article:
+            argv += ['--stop-after-article', stop_after_article]
         with patch.object(sys, 'argv', argv), patch.object(runner, 'verify_corpus'), \
              patch.object(runner, 'verify_server', return_value={}), patch.object(runner, 'Calls', FakeCalls), \
              patch.object(runner, 'token_budget', side_effect=checked), patch('builtins.print'):
             runner.main()
+            if resume_after_check:
+                self.assertEqual(json.loads((target/'manifest.json').read_text())['status'], 'awaiting_article_check')
+                with patch.object(sys, 'argv', ['run_selected_review_corpus.py', '--run-dir', str(target),
+                                               '--server-log-dir', str(base/'server'), '--resume']):
+                    runner.main()
         return target, purposes
 
     def test_selected_strict_review_is_used_in_a_fresh_end_to_end_run(self):
@@ -68,6 +75,7 @@ class SelectedReviewCorpusTests(unittest.TestCase):
             self.assertEqual(manifest['protocol'], 'selected-review-corpus-v2')
             prompts = json.loads((root/'prompts.json').read_text())
             self.assertEqual(prompts['review'], runner.STRICT_REVIEW_PROMPT)
+            self.assertEqual(prompts['deduplication'], runner.GROUP_PROMPT)
             self.assertIn('strict_reviewer.py', manifest['scripts'])
             self.assertEqual(sum(p.startswith('review:') for p in purposes), 2)
             for sid in ('A1', 'A8'):
@@ -75,6 +83,22 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                 self.assertEqual(result['fields'][0]['values'][0]['value'], 'Observed effect')
                 audit = root/'fields'/sid/'observations/context-selection'/f'{sid}-observations-0001.json'
                 self.assertEqual(json.loads(audit.read_text())['selected_source_spans'], 1)
+
+    def test_article_gate_prevents_starting_the_next_article(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, purposes = self.run_example(Path(directory), stop_after_article='A1')
+            self.assertEqual(json.loads((root/'manifest.json').read_text())['status'], 'awaiting_article_check')
+            self.assertTrue((root/'A1-result.json').exists())
+            self.assertFalse((root/'A8-result.json').exists())
+            self.assertFalse(any('A8' in purpose for purpose in purposes))
+
+    def test_resume_after_article_check_does_not_repeat_the_first_article(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, purposes = self.run_example(Path(directory), stop_after_article='A1', resume_after_check=True)
+            self.assertEqual(json.loads((root/'manifest.json').read_text())['status'], 'completed')
+            self.assertEqual(sum(p.startswith('extract:A1:') for p in purposes), 1)
+            self.assertEqual(sum(p.startswith('extract:A8:') for p in purposes), 1)
+            self.assertTrue((root/'A8-result.json').exists())
 
     def test_strict_removal_is_applied_and_uncertainty_preserves_the_candidate(self):
         for decision, expected in [('remove', []), ('uncertain', ['Observed effect'])]:

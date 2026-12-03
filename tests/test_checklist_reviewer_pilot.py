@@ -131,6 +131,37 @@ class ChecklistReviewerTests(unittest.TestCase):
             self.assertEqual(summary['variants']['checklist']['failed_or_blocked'], 1)
             self.assertEqual(len(summary['disagreements']), 2)
 
+    def test_budget_blocked_selected_context_preserves_candidates_without_generation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root/'inputs').mkdir()
+            (root/'manifest.json').write_text(json.dumps({'studies': ['A1', 'A8'],
+                'selected_items': ['A1-L0001'], 'context_mode': 'selected',
+                'context_policy': pilot.CONTEXT_POLICY}))
+            for sid in ('A1', 'A8'):
+                (root/'inputs'/f'{sid}-result.json').write_text(json.dumps({'fields': [
+                    {'field_name': self.field['name'], 'values': [
+                        {'value': self.node['value'], 'evidence': self.node['evidence']}]}]}))
+                (root/'inputs'/f'{sid}-chunks.json').write_text(json.dumps([{'chunk_id': 'c1', **self.chunks['c1']}]))
+            (root/'inputs/schema.json').write_text(json.dumps({'fields': [self.field]}))
+            (root/'inputs/review-labels.json').write_text(json.dumps({'items': {
+                'A1-L0001': {'correctness': 'correto', 'evidence': 'completa', 'value': self.node['value']}}}))
+            class NoGeneration:
+                config = self.config
+                http = object()
+                def invoke(inner, *args):
+                    raise AssertionError('Blocked selection must never call generation')
+            ledger = {}
+            from unittest.mock import patch
+            with patch('builtins.print'), patch.object(pilot, 'token_budget', side_effect=lambda http, config, request: {
+                    'input_tokens': 100000, 'reserved_output_tokens': request['max_tokens'],
+                    'context_limit': 12288, 'fits': False}):
+                pilot.execute(root, NoGeneration(), ledger)
+            for variant in pilot.VARIANTS:
+                self.assertEqual(ledger[variant]['A1-L0001']['decision'], 'uncertain')
+                self.assertEqual(ledger[variant]['A1-L0001']['generation_calls'], 0)
+            audit = json.loads((root/'context-selection/A1-L0001.json').read_text())
+            self.assertEqual(audit['status'], 'overflow')
+
 
 if __name__ == '__main__':
     unittest.main()

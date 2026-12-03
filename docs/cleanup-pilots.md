@@ -89,17 +89,42 @@ The larger-budget profile requires a fresh A1/A8 end-to-end validation and a fre
 
 `run_checklist_reviewer_pilot.py` compares the existing strict reviewer with a generic four-check reviewer: field fit, scope, attribution, and source support. The model supplies separate judgments; Python derives removal for an established disqualification or contradiction, uncertainty for unresolved/partial cases, and retention when all applicable checks pass. Not-applicable results are allowed only for scope and attribution. Invalid or unavailable reviews preserve the candidate. No extraction or deduplication is performed.
 
-The default diagnostic sample selects 24 saved A1/A8 candidates, balanced across the three recorded correctness classes and spread across fields and articles. Both variants receive identical full evidence, cited-chunk context, definitions, and model settings. Labels are used for sampling and evaluation only. The current sample has eight correct, eight partially correct, and eight incorrect candidates, giving 48 planned review requests. The evidence cap and context-packing changes are deliberately excluded from this comparison. This pilot does not change the production prompts, merge policy, or paused corpus runner.
+The default diagnostic sample selects 24 saved A1/A8 candidates, balanced across the three recorded correctness classes and spread across fields and articles. Both variants receive identical context, definitions, and model settings. The default selected-context mode packs up to five relevant/diverse evidence spans into a shared context that fits both complete requests; use `--context-mode full` for a fresh control run with the original full evidence/chunk payload. Labels are used for sampling and evaluation only. The current sample has eight correct, eight partially correct, and eight incorrect candidates, giving 48 planned review requests. Selection is generic and uses no extra researcher-defined schema attributes. Its audit records selected/omitted evidence indices, literal source offsets, context reductions, and tokenizer checks. The original evidence pool and paused corpus runner remain unchanged.
 
 ```sh
 PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_checklist_reviewer_pilot.py \
   --inputs runs/reviewer-prompts-qwen-001/inputs \
   --config config/models/qwen3-14b-awq-combined-12k.json \
-  --run-dir runs/checklist-reviewer-001 --sample-size 24 --prepare-only
+  --run-dir runs/checklist-reviewer-selected-001 --sample-size 24 --context-mode selected --prepare-only
 
 PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_checklist_reviewer_pilot.py \
-  --run-dir runs/checklist-reviewer-001 --resume \
+  --run-dir runs/checklist-reviewer-selected-001 --resume \
   --server-log-dir runs/server-qwen-combined-12k-NEW --max-new-calls 8
 ```
 
 Use the actual directory of a healthy server launched with the matching profile. Preparation makes no model requests. After inspecting the bounded smoke check, resume without the call limit to complete the paired comparison. Requests, responses, check-level reasons, derived decisions, and token usage are saved separately from the original extractions. `comparison.json` reports decisions against recorded value/evidence judgments, removals of correct values with complete evidence, and disagreements between variants; these are pilot diagnostics rather than final extraction metrics. Failed requests are not retried or repaired.
+
+## Budget-aware review context
+
+`scripts/review_context.py` ranks the accumulated evidence for one candidate using weighted lexical relevance to the existing value, field definition, and keywords, then selects complementary source spans using a redundancy penalty. Changes in negation or numeric qualifiers are not penalized as redundant. This is relevance selection, not a semantic support judgment; section labels do not receive a quality preference. Repeated records for the same source span retain their original evidence indices.
+
+The selector sends at most five source spans and never modifies the original node or its saved evidence. Selected quotes are located in their original chunks with whitespace-only matching and page checks. If an older record matches multiple compatible occurrences, their covering span is preserved. Overlapping context windows in a chunk are merged; quotations are not copied again beside the source text.
+
+Every proposed complete request is checked with the server tokenizer, including the actual message formatting, schema, and reserved output allowance. Context packing first tries full cited chunks, then windows of 256 or 64 characters around the source span, and finally the complete span alone. It retains fewer passages if adding another cannot fit. If even the first span cannot fit, no generation is attempted and the candidate remains uncertain/unreviewed. Paired pilot variants use exactly the same selected context, and both requests must fit. The ordinary pre-generation token check remains in place as well.
+
+Protocol v2 freezes the selected sample and context policy in `pilot-settings.json`. Prepare a fresh directory rather than rewriting an earlier v1 pilot. Earlier snapshots remain available for reproduction.
+
+## Fresh corpus runs with selected review context
+
+`run_selected_review_corpus.py` is the fresh Qwen combined-workflow entry point for this feature. It retains the existing extraction batches and deduplication, uses the generic checklist reviewer with selected context, and saves a context-selection audit for each candidate. Its separate protocol prevents accidentally resuming an older experiment with changed review behavior.
+
+```sh
+PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_selected_review_corpus.py \
+  --corpus data/final-corpus-v3 \
+  --config config/models/qwen3-14b-awq-combined-12k.json \
+  --run-dir runs/qwen-selected-review-corpus-001 \
+  --server-log-dir runs/server-qwen-combined-12k-NEW \
+  --studies A1 A8 --prepare-only
+```
+
+Replace the server directory with the actual matching server record before generation. Omitting `--studies` selects all ten articles. The original `run_combined_corpus.py` and its frozen helpers are unchanged: use that runner to resume `final-qwen-combined-v2` with its recorded method. The new entry point requires a fresh run directory.

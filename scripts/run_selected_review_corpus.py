@@ -1,4 +1,4 @@
-"""Run fresh combined extraction with selected-context generic strict review."""
+"""Run fresh combined extraction with the frozen concise reviewer and group deduplication."""
 import argparse
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -22,7 +22,7 @@ from slr_data_extraction.validation.evidence_validation import validate_field
 from run_batch_field import consolidate
 from run_cleanup_pilots import Calls, load, digest
 from run_experiment import verify_corpus, verify_server
-from strict_reviewer import STRICT_REVIEW_PROMPT, build_request, validate
+from candidate_reviewer import PROMPT_ID as REVIEW_PROMPT_ID, REVIEW_PROMPT, build_request, validate
 from run_pilot_matrix import token_budget
 from review_context import POLICY as CONTEXT_POLICY, select_review_context
 
@@ -77,26 +77,27 @@ def main():
         for sid in args.studies:
             for kind in ('article', 'chunks'):
                 shutil.copyfile(args.corpus/f'{sid}-{kind}.json', root/'inputs'/f'{sid}-{kind}.json')
-        write_json(root/'prompts.json', {'extraction': PILOT_PROMPT, 'review': STRICT_REVIEW_PROMPT, 'deduplication': GROUP_PROMPT})
+        write_json(root/'prompts.json', {'extraction': PILOT_PROMPT, 'review': REVIEW_PROMPT, 'deduplication': GROUP_PROMPT})
         write_json(root/'context-policy.json', CONTEXT_POLICY)
         shutil.copytree(ROOT/'src', root/'snapshot/src', ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(ROOT/'scripts', root/'snapshot/scripts', ignore=shutil.ignore_patterns('__pycache__'))
         state = {'status': 'prepared', 'created_at': datetime.now(timezone.utc).isoformat(),
-                 'protocol': 'selected-review-corpus-v2', 'studies': args.studies, 'chunks_per_request': 2, 'fields': {},
-                 'context_policy': CONTEXT_POLICY,
+                 'protocol': 'selected-review-corpus-v3', 'studies': args.studies, 'chunks_per_request': 2, 'fields': {},
+                 'context_policy': CONTEXT_POLICY, 'review_prompt_id': REVIEW_PROMPT_ID,
+                 'deduplication_prompt_id': 'deduplication-v1',
                  'source_sha256': code_hash(),
                  'scripts': {name: digest(ROOT/'scripts'/name) for name in (
                      'run_selected_review_corpus.py', 'run_cleanup_pilots.py', 'run_reviewer_prompt_pilots.py',
-                     'strict_reviewer.py', 'run_pilot_matrix.py', 'review_context.py')},
+                     'candidate_reviewer.py', 'run_pilot_matrix.py', 'review_context.py')},
                  'identity': {str(path.relative_to(root)): digest(path) for path in (
                      root/'config.json', root/'schema.json', root/'prompts.json', root/'context-policy.json',
                      *sorted((root/'inputs').glob('*.json')))},
-                 'policy': 'Distinct-concept extraction prompt; two original chunks per extraction request; accepted generic strict review with a measurement/intervention example on up to five relevant/diverse source spans with exact token-budget packing; grouping up to 10 with two cross rounds. Full original evidence is retained. No retries or repairs; failed/uncertain reviews retain values. Process complete articles in frozen study order, with SE tasks first within each article.'}
+                 'policy': 'Distinct-concept extraction prompt; two original chunks per extraction request; frozen generic concise review (option 2; reviewer-v1) on up to five relevant/diverse source spans with exact token-budget packing; grouping up to 10 with two cross rounds. Full original evidence is retained. No retries or repairs; failed/uncertain reviews retain values. Process complete articles in frozen study order, with SE tasks first within each article.'}
         write_json(root/'manifest.json', state)
     state = load(root/'manifest.json')
     if args.stop_after_article and args.stop_after_article not in state['studies']:
         parser.error('The inspection article must be included in the frozen study list')
-    assert state['protocol'] == 'selected-review-corpus-v2', 'Use the matching runner for a frozen run'
+    assert state['protocol'] == 'selected-review-corpus-v3', 'Use the matching runner for a frozen run'
     assert state['source_sha256'] == code_hash(), 'Source changed'
     for name, expected in state['scripts'].items():
         assert digest(ROOT/'scripts'/name) == expected, 'Runner changed'

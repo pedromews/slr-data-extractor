@@ -1,0 +1,10 @@
+{
+  "prompt_id": "reviewer-v1",
+  "frozen_on": "2026-12-04",
+  "selected_option": "02-concise",
+  "file": "reviewer-v1.txt",
+  "encoding": "utf-8",
+  "sha256": "34d98d7a9991158206a55006f3e95e62b27d7aa3a6951632f1036556fbe88463",
+  "source": "scripts/candidate_reviewer.py:REVIEW_PROMPT",
+  "policy": "Exact option 2 selected and frozen by the user. Changes require a new prompt version. Return retain, remove, or uncertain; uncertain and unavailable reviews preserve the candidate."
+}

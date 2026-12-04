@@ -40,8 +40,8 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                     payload = json.loads(request['messages'][1]['content'])
                     if 'cited_evidence' in payload or len(payload['source_context']) != 1:
                         raise AssertionError('Review must use the selected source context')
-                    if request['messages'][0]['content'] != runner.STRICT_REVIEW_PROMPT:
-                        raise AssertionError('Use the accepted generic strict reviewer')
+                    if request['messages'][0]['content'] != runner.REVIEW_PROMPT:
+                        raise AssertionError('Use the frozen generic concise reviewer')
                     if set(payload['output_schema']['properties']) != {'decision', 'reason', 'passage_ids'}:
                         raise AssertionError('Use the tested flat decision contract')
                     result = validator({'decision': review_decision, 'reason': 'Established by the supplied context.',
@@ -67,16 +67,19 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                     runner.main()
         return target, purposes
 
-    def test_selected_strict_review_is_used_in_a_fresh_end_to_end_run(self):
+    def test_frozen_concise_review_is_used_in_a_fresh_end_to_end_run(self):
         with tempfile.TemporaryDirectory() as directory:
             root, purposes = self.run_example(Path(directory))
             manifest = json.loads((root/'manifest.json').read_text())
             self.assertEqual(manifest['status'], 'completed')
-            self.assertEqual(manifest['protocol'], 'selected-review-corpus-v2')
+            self.assertEqual(manifest['protocol'], 'selected-review-corpus-v3')
+            self.assertEqual(manifest['review_prompt_id'], 'reviewer-v1')
+            self.assertEqual(manifest['deduplication_prompt_id'], 'deduplication-v1')
             prompts = json.loads((root/'prompts.json').read_text())
-            self.assertEqual(prompts['review'], runner.STRICT_REVIEW_PROMPT)
+            self.assertEqual(prompts['review'], runner.REVIEW_PROMPT)
+            self.assertEqual(prompts['review'], (ROOT/'config/prompts/reviewer-v1.txt').read_text())
             self.assertEqual(prompts['deduplication'], runner.GROUP_PROMPT)
-            self.assertIn('strict_reviewer.py', manifest['scripts'])
+            self.assertIn('candidate_reviewer.py', manifest['scripts'])
             self.assertEqual(sum(p.startswith('review:') for p in purposes), 2)
             for sid in ('A1', 'A8'):
                 result = json.loads((root/f'{sid}-result.json').read_text())
@@ -100,7 +103,7 @@ class SelectedReviewCorpusTests(unittest.TestCase):
             self.assertEqual(sum(p.startswith('extract:A8:') for p in purposes), 1)
             self.assertTrue((root/'A8-result.json').exists())
 
-    def test_strict_removal_is_applied_and_uncertainty_preserves_the_candidate(self):
+    def test_removal_is_applied_and_uncertainty_preserves_the_candidate(self):
         for decision, expected in [('remove', []), ('uncertain', ['Observed effect'])]:
             with self.subTest(decision=decision), tempfile.TemporaryDirectory() as directory:
                 root, _ = self.run_example(Path(directory), review_decision=decision)
@@ -123,7 +126,7 @@ class SelectedReviewCorpusTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root, _ = self.run_example(Path(directory))
             path = root/'manifest.json'; manifest = json.loads(path.read_text())
-            manifest['protocol'] = 'selected-review-corpus-v1'; path.write_text(json.dumps(manifest))
+            manifest['protocol'] = 'selected-review-corpus-v2'; path.write_text(json.dumps(manifest))
             argv = ['run_selected_review_corpus.py', '--run-dir', str(root), '--server-log-dir', 'unused', '--resume']
             with patch.object(sys, 'argv', argv), self.assertRaisesRegex(AssertionError, 'matching runner'):
                 runner.main()

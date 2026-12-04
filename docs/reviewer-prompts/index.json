@@ -1,6 +1,6 @@
 {
   "recorded_on": "2026-12-04",
-  "currently_used_id": "06-generic-strict-example",
+  "currently_used_id": "02-concise",
   "scope": "Distinct candidate-reviewer system messages confirmed in executed request records. Different context packing, token limits, or repeated runs of the same message do not create a new prompt version. Pairwise equivalence verifiers belong to deduplication and are excluded.",
   "comparison_warning": "Experiments used different samples, context selection, or budgets. Do not directly rank all variants by their aggregate removal counts.",
   "entries": [
@@ -26,7 +26,7 @@
         "reviewer-prompts-qwen-001"
       ],
       "description": "Short retain/remove/uncertain instructions; missing context and partial support remain uncertain.",
-      "currently_used": false
+      "currently_used": true
     },
     {
       "id": "03-strict-se-specific",
@@ -80,7 +80,7 @@
         "a3-targeted-tests-001"
       ],
       "description": "Adds the rule against inheriting a framework or neighboring item's role and a measurement-versus-intervention example.",
-      "currently_used": true
+      "currently_used": false
     },
     {
       "id": "07-eligibility-guard",
@@ -106,5 +106,7 @@
       "description": "Also distinguishes an investigation's target from the procedures used to investigate or modify it.",
       "currently_used": false
     }
-  ]
+  ],
+  "frozen_prompt_id": "reviewer-v1",
+  "frozen_on": "2026-12-04"
 }

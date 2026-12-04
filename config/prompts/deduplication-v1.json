@@ -1,0 +1,10 @@
+{
+  "prompt_id": "deduplication-v1",
+  "frozen_on": "2026-12-04",
+  "file": "deduplication-v1.txt",
+  "encoding": "utf-8",
+  "sha256": "61b7b6c528188b59c4cc7252d7a96a060abb2d908243aaf13a741fa5d4ef6487",
+  "source": "src/slr_data_extraction/cleanup.py:GROUP_PROMPT",
+  "policy": "This exact system message is frozen by user decision. Changes require an explicit new prompt version. Runtime behavior is unchanged; each run also freezes its actual prompt text.",
+  "deduplication_flow": "Groups of at most ten; up to two cross-group rounds; compound-value decomposition allowed; no pairwise-verification stage."
+}

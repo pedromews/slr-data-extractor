@@ -1,0 +1,110 @@
+{
+  "recorded_on": "2026-12-04",
+  "currently_used_id": "06-generic-strict-example",
+  "scope": "Distinct candidate-reviewer system messages confirmed in executed request records. Different context packing, token limits, or repeated runs of the same message do not create a new prompt version. Pairwise equivalence verifiers belong to deduplication and are excluded.",
+  "comparison_warning": "Experiments used different samples, context selection, or budgets. Do not directly rank all variants by their aggregate removal counts.",
+  "entries": [
+    {
+      "id": "01-conservative",
+      "name": "Original conservative reviewer",
+      "generic": true,
+      "file": "01-conservative.txt",
+      "sha256": "d3a004783d90bcb607d3892ec43e09707ae72ee28e8d1cc39f3fbfbab320fd48",
+      "experiments": [
+        "cleanup-qwen-001"
+      ],
+      "description": "Remove only clear scope violations, contradictions, or wrong-study attribution. Missing context and weak evidence lead to uncertainty.",
+      "currently_used": false
+    },
+    {
+      "id": "02-concise",
+      "name": "Concise user-supplied reviewer",
+      "generic": true,
+      "file": "02-concise.txt",
+      "sha256": "34d98d7a9991158206a55006f3e95e62b27d7aa3a6951632f1036556fbe88463",
+      "experiments": [
+        "reviewer-prompts-qwen-001"
+      ],
+      "description": "Short retain/remove/uncertain instructions; missing context and partial support remain uncertain.",
+      "currently_used": false
+    },
+    {
+      "id": "03-strict-se-specific",
+      "name": "Initial strict reviewer",
+      "generic": false,
+      "file": "03-strict-se-specific.txt",
+      "sha256": "dcdc64c8d4f1df17dd3e087ea438186d73b85000719210109c1e225e1b8721fa",
+      "experiments": [
+        "reviewer-prompts-qwen-001",
+        "checklist-reviewer-selected-001",
+        "final-qwen-combined-v2"
+      ],
+      "description": "Requires positive eligibility and support; includes a paragraph specifically about software engineering tasks.",
+      "currently_used": false
+    },
+    {
+      "id": "04-checklist",
+      "name": "Generic four-check reviewer",
+      "generic": true,
+      "file": "04-checklist.txt",
+      "sha256": "36b12d16bf3aca029cb7f531d8ca5df336cac82ab5084848067b5d8fc24a175a",
+      "experiments": [
+        "checklist-reviewer-selected-001",
+        "reviewer-overflow-regression-tupi3-001"
+      ],
+      "description": "Separately assesses field fit, scope, attribution, and support; Python derives the final decision.",
+      "currently_used": false
+    },
+    {
+      "id": "05-generic-strict",
+      "name": "Generic strict reviewer",
+      "generic": true,
+      "file": "05-generic-strict.txt",
+      "sha256": "f5d73abcd6009426e6269df978da1d18501de38c7fd21caca0fcd74e2073751f",
+      "experiments": [
+        "reviewer-generic-stricter-tupi3-001",
+        "reviewer-generic-example-tupi3-001"
+      ],
+      "description": "Checks complete claims and scope without field-specific instructions; central unsupported relationships can cause removal.",
+      "currently_used": false
+    },
+    {
+      "id": "06-generic-strict-example",
+      "name": "Generic strict reviewer with example",
+      "generic": true,
+      "file": "06-generic-strict-example.txt",
+      "sha256": "6c377306aab201f437924c7cfba706e68bbf9595aee6b0d1968e4bef809effb8",
+      "experiments": [
+        "reviewer-generic-example-tupi3-001",
+        "final-qwen-selected-v1",
+        "a3-targeted-tests-001"
+      ],
+      "description": "Adds the rule against inheriting a framework or neighboring item's role and a measurement-versus-intervention example.",
+      "currently_used": true
+    },
+    {
+      "id": "07-eligibility-guard",
+      "name": "Generic strict reviewer with eligibility guard",
+      "generic": true,
+      "file": "07-eligibility-guard.txt",
+      "sha256": "1573600920f7883e4d17fc5bb4599832e0af636a65ad1094b499d71f2ec843df",
+      "experiments": [
+        "a3-targeted-tests-001"
+      ],
+      "description": "Adds instructions against inventing primary/final-study requirements, and permits qualifying analysis of outputs or behavior.",
+      "currently_used": false
+    },
+    {
+      "id": "08-eligibility-role-guard",
+      "name": "Generic strict reviewer with eligibility and role guards",
+      "generic": true,
+      "file": "08-eligibility-role-guard.txt",
+      "sha256": "3c3ea3922307a7610849f4e31f81822b4e3989847f485f04ddea62b8fd9b5799",
+      "experiments": [
+        "a3-targeted-tests-001"
+      ],
+      "description": "Also distinguishes an investigation's target from the procedures used to investigate or modify it.",
+      "currently_used": false
+    }
+  ]
+}

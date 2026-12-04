@@ -128,3 +128,9 @@ PYTHONPATH=src /scratch/pomews/slr-client-venv/bin/python scripts/run_selected_r
 ```
 
 Replace the server directory with the actual matching server record before generation. Omitting `--studies` selects all ten articles. The original `run_combined_corpus.py` and its frozen helpers are unchanged: use that runner to resume `final-qwen-combined-v2` with its recorded method. The new entry point requires a fresh run directory.
+
+## Frozen deduplication prompt (2026-12-04)
+
+The user froze the current grouping system message as `deduplication-v1`. Its exact UTF-8 text is in `config/prompts/deduplication-v1.txt`; the adjacent JSON records its SHA-256. Before new final runs, confirm that the runtime `GROUP_PROMPT` matches this snapshot. Prompt edits require an explicit new version. The group-based hierarchy and compound-value decomposition remain active; the experimental pairwise-verification integration was rolled back.
+
+Eight executed candidate-reviewer prompt variants are archived in `docs/reviewer-prompts/`, with hashes and experiment identifiers in `index.json`. Variant 06, the generic strict reviewer with the measurement/intervention example, remains the current reviewer. The reviewer itself has not been frozen by this decision.

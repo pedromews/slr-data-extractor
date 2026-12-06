@@ -36,6 +36,19 @@ class TimeLimit(Exception):
 STUDIES = tuple(f'A{i}' for i in range(1, 11))
 
 
+SUPPORTED_PROFILES = {
+    'Qwen/Qwen3-14B-AWQ': True,
+    'hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4': False,
+}
+
+
+def validate_model_profile(config):
+    expected = SUPPORTED_PROFILES.get(config['model_id'])
+    if (expected is None or config.get('enable_thinking', False) is not expected
+            or config.get('constrained_generation', False)):
+        raise ValueError('Use the configured unconstrained Qwen thinking or Llama direct-generation profile')
+
+
 def batch_chunks(items):
     batches = [items[start:start+2] for start in range(0, len(items), 2)]
     if [chunk.chunk_id for batch in batches for chunk in batch] != [chunk.chunk_id for chunk in items]:
@@ -105,8 +118,7 @@ def main():
         assert digest(root/name) == expected, 'Input changed'
     assert state['context_policy'] == load(root/'context-policy.json'), 'Context policy changed'
     config = load(root/'config.json')
-    if config['model_id'] != 'Qwen/Qwen3-14B-AWQ' or not config.get('enable_thinking') or config.get('constrained_generation'):
-        raise ValueError('Use the retained unconstrained Qwen thinking profile')
+    validate_model_profile(config)
     pipeline = PilotPipeline(root/'schema.json', dict(config, pilot_new_prompt=True))
     articles = {sid: load(root/'inputs'/f'{sid}-article.json') for sid in state['studies']}
     chunks = {sid: pipeline.prepare(article)[0] for sid, article in articles.items()}

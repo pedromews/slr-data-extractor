@@ -85,3 +85,10 @@ For an article-first inspection, pass all ten study IDs in the intended order (f
 New `run_selected_review_corpus.py` runs use protocol `selected-review-corpus-v3`, the concise generic reviewer selected as option 2 (`reviewer-v1`), and the unchanged group-based deduplication prompt (`deduplication-v1`). Exact messages and SHA-256 hashes are archived under `config/prompts/`. The reviewer returns `retain`, `remove`, or `uncertain`; uncertain and unavailable reviews preserve candidates. Context selection, extraction, grouping, and compound-value decomposition are unchanged. There is no pairwise-verification stage.
 
 Use a new run directory. Existing v2 experiments, including the stopped A3 run, keep their original reviewer and results. Do not resume them under the new reviewer or reuse their earlier review decisions as reviewer-v1 outputs. The new runner freezes its messages and helper hashes and records both prompt IDs. Historical strict-review experiments retain their original helper.
+
+
+## Full Llama run with frozen prompts (2026-12-05)
+
+The combined runner also accepts `config/models/llama-3.1-8b-awq.json`: the pinned Hugging Quants Llama 3.1-8B AWQ checkpoint, bfloat16, 8,192 context tokens, 2,048 generated tokens, temperature zero, seed 42, unconstrained direct generation. Qwen still requires thinking enabled; Llama does not use thinking mode. The extraction instructions, two-chunk batching, reviewer-v1, evidence selection, deduplication-v1, and failure/retention policies are unchanged. Each new run records its own configuration, code snapshot, and helper hashes. Older Qwen runs retain their frozen runner hashes and must use their matching source snapshots for any continuation.
+
+Use a new directory and pass the Llama configuration to both the server launcher and `run_selected_review_corpus.py`. Check all extraction request token budgets with Llama's tokenizer before generation. Run all ten articles without an article-inspection gate; preserve failures without automatic retries or response repair.

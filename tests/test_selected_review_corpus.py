@@ -12,10 +12,10 @@ from slr_data_extraction.pilots import PilotPipeline
 
 
 class SelectedReviewCorpusTests(unittest.TestCase):
-    def run_example(self, base, fits=True, review_decision='retain', stop_after_article=None, resume_after_check=False):
+    def run_example(self, base, fits=True, review_decision='retain', stop_after_article=None, resume_after_check=False, config_name='qwen3-14b-awq-combined-12k.json'):
         corpus, target = base/'corpus', base/'run'
         corpus.mkdir()
-        config_path = ROOT/'config/models/qwen3-14b-awq-combined-12k.json'
+        config_path = ROOT/'config/models'/config_name
         config = json.loads(config_path.read_text())
         schema = {'schema_id': 'test', 'schema_version': '1', 'title': 'Example', 'fields': [
             {'name': 'observations', 'definition': 'Observed effects.', 'keywords': ['outcome']}]}
@@ -32,6 +32,11 @@ class SelectedReviewCorpusTests(unittest.TestCase):
             def __init__(self, *args): pass
             def invoke(self, request, validator, purpose):
                 purposes.append(purpose)
+                if request['model'] != config['model_id'] or request['max_tokens'] != config['max_tokens']:
+                    raise AssertionError('Use the selected model and output budget in every stage')
+                thinking = request.get('extra_body', {}).get('chat_template_kwargs', {}).get('enable_thinking', False)
+                if thinking is not config.get('enable_thinking', False):
+                    raise AssertionError('Use the selected model generation mode in every stage')
                 if purpose.startswith('extract:'):
                     value = {'field_name': 'observations', 'status': 'extracted', 'values': [
                         {'value': 'Observed effect', 'evidence_ids': ['chunk-0001-e001']}]}
@@ -86,6 +91,32 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                 self.assertEqual(result['fields'][0]['values'][0]['value'], 'Observed effect')
                 audit = root/'fields'/sid/'observations/context-selection'/f'{sid}-observations-0001.json'
                 self.assertEqual(json.loads(audit.read_text())['selected_source_spans'], 1)
+
+    def test_llama_uses_frozen_prompts_and_direct_generation_end_to_end(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, purposes = self.run_example(Path(directory), config_name='llama-3.1-8b-awq.json')
+            manifest = json.loads((root/'manifest.json').read_text())
+            self.assertEqual(manifest['status'], 'completed')
+            self.assertEqual(manifest['review_prompt_id'], 'reviewer-v1')
+            self.assertEqual(manifest['deduplication_prompt_id'], 'deduplication-v1')
+            for sid in ('A1', 'A8'):
+                result = json.loads((root/f'{sid}-result.json').read_text())
+                self.assertEqual(result['model_id'], 'hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4')
+            prompts = json.loads((root/'prompts.json').read_text())
+            self.assertEqual(prompts['review'], (ROOT/'config/prompts/reviewer-v1.txt').read_text())
+            self.assertEqual(prompts['deduplication'], (ROOT/'config/prompts/deduplication-v1.txt').read_text())
+            self.assertEqual(len(purposes), 4)
+
+    def test_profile_guard_rejects_changed_modes_and_unsupported_models(self):
+        qwen = {'model_id': 'Qwen/Qwen3-14B-AWQ', 'enable_thinking': True}
+        llama = {'model_id': 'hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4'}
+        runner.validate_model_profile(qwen)
+        runner.validate_model_profile(llama)
+        for config in (dict(qwen, enable_thinking=False), dict(llama, enable_thinking=True),
+                       dict(qwen, constrained_generation=True), dict(llama, constrained_generation=True),
+                       {'model_id': 'unsupported'}, dict(llama, enable_thinking=0)):
+            with self.subTest(config=config), self.assertRaisesRegex(ValueError, 'profile'):
+                runner.validate_model_profile(config)
 
     def test_article_gate_prevents_starting_the_next_article(self):
         with tempfile.TemporaryDirectory() as directory:

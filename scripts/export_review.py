@@ -98,6 +98,11 @@ def load_articles(run_dir, references_dir, schema):
             if 'study_id' in document:
                 require(document['study_id'] in (sid, legacy_sid),
                         f'{sid}: {label} study_id differs from filename')
+        processing_path = run_dir / f'{sid}-processing-status.json'
+        processing = read_json(processing_path) if processing_path.exists() else None
+        if processing is not None:
+            require(processing.get('study_id') == sid and set(processing.get('fields', {})) == set(names),
+                    f'{sid}: processing status does not match article fields')
         extracted = fields_by_name(result, names, sid+' output')
         human = fields_by_name(reference, names, sid+' reference')
         records = {'L': [], 'H': []}
@@ -108,12 +113,26 @@ def load_articles(run_dir, references_dir, schema):
             check_values(hf, sid+'/'+name+' reference')
             status = 'extracted' if lf['values'] else 'not_found_in_context'
             require(lf.get('status', status) == status, f'{sid}/{name}: invalid extraction status')
-            summary.append([name, status, len(lf['values']), len(hf['values']), lf.get('notes') or ''])
+            notes = lf.get('notes') or ''
+            display_status = status
+            if processing is not None:
+                stage = processing['fields'][name]
+                require(type(stage['extraction_complete']) is bool, f'{sid}/{name}: invalid completeness flag')
+                require(stage['values'] == len(lf['values']), f'{sid}/{name}: processing value count mismatch')
+                if not stage['extraction_complete']:
+                    display_status = 'extração parcial'
+                elif stage['review_failures'] or stage['deduplication_failures']:
+                    display_status = 'concluído com falhas de processamento'
+                execution_note = (f"Falhas na extração: {stage['extraction_failures']}/{stage['extraction_batches']}; "
+                                  f"na revisão automática: {stage['review_failures']}; "
+                                  f"na deduplicação: {stage['deduplication_failures']}.")
+                notes = ' '.join(part for part in (notes, execution_note) if part)
+            summary.append([name, display_status, len(lf['values']), len(hf['values']), notes])
             for kind, field in [('L', lf), ('H', hf)]:
                 for value in field['values']:
                     identifier = f'{sid}-{kind}{len(records[kind])+1:04d}'
                     records[kind].append({'id': identifier, 'field': name, 'record': value})
-        articles.append({'study_id': sid, 'records': records, 'field_summary': summary, 'schema': schema})
+        articles.append({'study_id': sid, 'records': records, 'field_summary': summary, 'schema': schema, 'processing_status': processing})
     return sorted(articles, key=lambda a: int(a['study_id'][1:]))
 
 
@@ -518,7 +537,10 @@ class ReviewWorkbook:
     def article_sheet(self, article):
         sheet = copy.deepcopy(self.article); sd = sheet.find(tag('sheetData')); sd.clear()
         rows = article['records']; llm, human = rows['L'], rows['H']
-        sd.append(self.row(self.rows[1], 1, {'A': article['study_id']}))
+        title = article['study_id']
+        if article.get('processing_status') and not article['processing_status']['extraction_complete']:
+            title += ' — extração parcial'
+        sd.append(self.row(self.rows[1], 1, {'A': title}))
         sd.append(self.row(self.rows[2], 2, {'A': 'Avaliador:', 'C': 'Data da revisão:'}))
         sd.append(self.row(self.rows[3], 3))
         for i, record in enumerate(llm, 4):

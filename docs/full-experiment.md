@@ -99,3 +99,31 @@ Use a new directory and pass the Llama configuration to both the server launcher
 New combined runs use `selected-review-corpus-v4`. The diagnostic helper retains its default stop after three consecutive validation failures. Full-corpus execution disables this pilot circuit breaker, records failures, and applies the existing candidate-retention fallback so malformed reviewer responses do not stop later articles. Requests, validators, frozen prompts, model settings, context selection, and deduplication are unchanged. No automatic call retries or response repair are introduced.
 
 The runner accepts the pinned bfloat16 Mistral NeMo compact-JSON profile as well as the existing Qwen and Llama profiles. Extraction uses its existing corrected constrained-decoding schema; reviewer and grouping requests retain their frozen unconstrained builders. Earlier experiments remain unchanged. User-authorized full-article reruns use separate directories with parent-attempt records, and persistent errors are reported rather than silently repaired or retried indefinitely.
+
+
+### Parser and partial exports (selected-review-corpus-v5)
+
+New runs retain the frozen extraction, reviewer and deduplication prompts and model
+profiles. Extraction response parsing uses `single-json-object-v1`: one complete
+JSON object may appear inside prose or a single JSON code fence. Its exact substring
+is saved as `json-object.txt`; the raw response and `final.txt` remain unchanged.
+Multiple/malformed containers, non-stop responses and ambiguous fences are rejected.
+Field, status, evidence identifier and source checks still apply. Review and grouping
+responses keep their existing strict JSON parsing. This is parsing, not response repair.
+
+After all fields of an article finish processing, valid available values are exported
+even when some extraction batches failed. `<AX>-processing-status.json` records
+extraction completeness, failed batches, and review/deduplication failures. The
+manifest remains `completed_with_errors` when failures occurred. An empty partial
+field does not establish that the source contains no expected values.
+
+`review-inputs/` contains the corresponding `AX-pipeline-output.json` files and
+processing-status sidecars for `scripts/export_review.py`. The workbook marks
+partial extraction and displays stage failure counts while retaining the human
+reference and its coverage table. Failure details remain in the original call and
+field records. No specialist judgments are filled automatically.
+
+Version 5 cannot resume earlier frozen runs under changed source or parsing rules.
+Existing runs and their declared protocols remain unchanged; no reprocessing of an
+older run is implied by this implementation. Use a separate run directory for a
+fresh execution. No automatic extraction retries or generation repair are added.

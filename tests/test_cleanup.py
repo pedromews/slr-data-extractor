@@ -137,6 +137,41 @@ class CleanupTests(unittest.TestCase):
                         self.assertEqual(calls.invoke(request, reject, 'review')['status'], 'failed')
                 self.assertEqual(len(list(Path(tmp).glob('calls/*/status.json'))), 3 if stop_limit == 3 else 5)
 
+    def test_extraction_wrapper_parser_preserves_payload_and_rejects_bad_ids(self):
+        from types import SimpleNamespace
+        from slr_data_extraction.chunking.evidence_segments import resolve_selection
+        final = 'Here is the extraction:\n```json\n' + json.dumps({
+            'field_name': 'bias_types', 'status': 'extracted', 'values': [
+                {'value': 'Gender bias', 'evidence_ids': ['chunk-0001-e001']}]}) + '\n```\nExplanation.'
+        response = SimpleNamespace(choices=[SimpleNamespace(finish_reason='stop',
+            message=SimpleNamespace(refusal=None, model_dump=lambda: {'content': final}))], usage=None)
+        client = Mock()
+        client.chat.completions.with_raw_response.create.return_value.text = '{}'
+        client.chat.completions.with_raw_response.create.return_value.parse.return_value = response
+        catalog = {'chunk-0001-e001': {'quote': 'Gender bias.', 'page_start': 1, 'page_end': 1,
+                                    'chunk_id': 'chunk-0001', 'section': None}}
+        request = {'model': 'test', 'messages': [], 'max_tokens': 100}
+        for allowed, purpose, expected in [(True, 'extract:A1:bias_types:1', 'completed'),
+                                           (False, 'extract:A1:bias_types:1', 'failed'),
+                                           (True, 'review:A1-item', 'failed')]:
+            with self.subTest(allowed=allowed, purpose=purpose), tempfile.TemporaryDirectory() as tmp:
+                calls = runner.Calls(Path(tmp), dict(self.config, enable_thinking=False), None, client,
+                                     allow_extraction_wrappers=allowed)
+                with patch.object(runner, 'token_budget', return_value={'fits': True}):
+                    outcome = calls.invoke(request, lambda data: resolve_selection(json.dumps(data), catalog).model_dump(), purpose)
+                self.assertEqual(outcome['status'], expected)
+                self.assertEqual((Path(tmp)/'calls'/outcome['call_id']/'final.txt').read_text(), final)
+                if expected == 'completed':
+                    self.assertTrue(outcome['response_parse']['wrapped'])
+                    self.assertEqual(outcome['decision']['values'][0]['value'], 'Gender bias')
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = runner.Calls(Path(tmp), dict(self.config, enable_thinking=False), None, client,
+                                 allow_extraction_wrappers=True)
+            with patch.object(runner, 'token_budget', return_value={'fits': True}):
+                outcome = calls.invoke(request, lambda data: resolve_selection(json.dumps(data), {}), 'extract:A1:bias_types:1')
+            self.assertEqual(outcome['status'], 'failed')
+            self.assertIn('Unknown or unselected evidence ID', outcome['error'])
+
     def test_diagnostics_separate_source_coverage_from_semantic_scores(self):
         nodes=[node('a','Gender'),node('b','Race')]
         labels={'items':{'a':{'correctness':'correto','reference_ids':['H1'],'duplicate_ids':[]},

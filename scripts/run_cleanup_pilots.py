@@ -18,6 +18,7 @@ from slr_data_extraction.cleanup import (original_node, review_request, validate
 from slr_data_extraction.execution.audit import write_json
 from slr_data_extraction.execution.cli import code_hash
 from slr_data_extraction.execution.response import separate_content
+from slr_data_extraction.execution.json_response import single_json_object, PARSER_VERSION
 from slr_data_extraction.definitions.schema_definition import fingerprint, load_schema
 from run_experiment import verify_server
 from run_pilot_matrix import token_budget
@@ -33,8 +34,9 @@ class CallLimit(Exception):pass
 
 
 class Calls:
-    def __init__(self,root,config,http,client,limit=None,*,consecutive_failure_limit=3):
+    def __init__(self,root,config,http,client,limit=None,*,consecutive_failure_limit=3,allow_extraction_wrappers=False):
         self.root,self.config,self.http,self.client=root,config,http,client
+        self.allow_extraction_wrappers=allow_extraction_wrappers
         self.limit,self.new_calls=limit,0
         self.consecutive_failures=0
         self.consecutive_failure_limit=consecutive_failure_limit
@@ -75,7 +77,17 @@ class Calls:
             (directory/'final.txt').write_text(final)
             if choice.finish_reason!='stop' or choice.message.refusal:
                 raise ValueError(f'Incomplete/refused cleanup response: {choice.finish_reason}')
-            record['decision']=validator(json.loads(final))
+            if self.allow_extraction_wrappers and purpose.startswith('extract:'):
+                parsed=single_json_object(final,choice.finish_reason)
+                (directory/'json-object.txt').write_text(parsed['json_text'])
+                record['response_parse']={'version':PARSER_VERSION,
+                    'wrapped':bool((parsed['prefix']+parsed['suffix']).strip()),
+                    'start':parsed['start'],'end':parsed['end'],
+                    'json_sha256':hashlib.sha256(parsed['json_text'].encode()).hexdigest()}
+                data=parsed['value']
+            else:
+                data=json.loads(final)
+            record['decision']=validator(data)
             record['status']='completed'
         except Exception as exc:
             response=getattr(exc,'response',None)

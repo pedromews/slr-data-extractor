@@ -12,7 +12,7 @@ from slr_data_extraction.pilots import PilotPipeline
 
 
 class SelectedReviewCorpusTests(unittest.TestCase):
-    def run_example(self, base, fits=True, review_decision='retain', stop_after_article=None, resume_after_check=False, config_name='qwen3-14b-awq-combined-12k.json', review_failure=False):
+    def run_example(self, base, fits=True, review_decision='retain', stop_after_article=None, resume_after_check=False, config_name='qwen3-14b-awq-combined-12k.json', review_failure=False, extraction_failure=False):
         corpus, target = base/'corpus', base/'run'
         corpus.mkdir()
         config_path = ROOT/'config/models'/config_name
@@ -38,6 +38,8 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                 if thinking is not config.get('enable_thinking', False):
                     raise AssertionError('Use the selected model generation mode in every stage')
                 if purpose.startswith('extract:'):
+                    if extraction_failure and purpose.startswith('extract:A1:'):
+                        return {'status': 'failed', 'call_id': purpose, 'error': 'Unknown evidence ID'}
                     value = {'field_name': 'observations', 'status': 'extracted', 'values': [
                         {'value': 'Observed effect', 'evidence_ids': ['chunk-0001-e001']}]}
                     result = validator(value)
@@ -79,7 +81,7 @@ class SelectedReviewCorpusTests(unittest.TestCase):
             root, purposes = self.run_example(Path(directory))
             manifest = json.loads((root/'manifest.json').read_text())
             self.assertEqual(manifest['status'], 'completed')
-            self.assertEqual(manifest['protocol'], 'selected-review-corpus-v4')
+            self.assertEqual(manifest['protocol'], 'selected-review-corpus-v5')
             self.assertEqual(manifest['review_prompt_id'], 'reviewer-v1')
             self.assertEqual(manifest['deduplication_prompt_id'], 'deduplication-v1')
             prompts = json.loads((root/'prompts.json').read_text())
@@ -133,6 +135,42 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                 result = json.loads((root/f'{sid}-result.json').read_text())
                 self.assertEqual(len(result['fields'][0]['values']), 1)
                 self.assertEqual(manifest['fields'][sid+'/observations']['review_failures'], 1)
+
+    def test_failed_extraction_exports_partial_article_and_continues(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, purposes = self.run_example(Path(directory), extraction_failure=True)
+            manifest = json.loads((root/'manifest.json').read_text())
+            self.assertEqual(manifest['status'], 'completed_with_errors')
+            partial = json.loads((root/'A1-result.json').read_text())
+            self.assertEqual(partial['fields'][0]['values'], [])
+            status = json.loads((root/'review-inputs/A1-processing-status.json').read_text())
+            self.assertEqual(status['status'], 'partial_extraction')
+            self.assertFalse(status['extraction_complete'])
+            self.assertEqual(status['fields']['observations']['extraction_failures'], 1)
+            self.assertEqual(status['fields']['observations']['failed_batches'][0]['error'], 'Unknown evidence ID')
+            self.assertEqual(json.loads((root/'review-inputs/A1-pipeline-output.json').read_text()), partial)
+            self.assertEqual(manifest['articles']['A1'], status)
+            self.assertTrue((root/'A8-result.json').exists())
+            self.assertTrue(json.loads((root/'A8-processing-status.json').read_text())['extraction_complete'])
+
+    def test_partial_review_input_preserves_references_and_exposes_failure_status(self):
+        from export_review import load_articles
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            root, _ = self.run_example(base, extraction_failure=True)
+            references = base/'references'; references.mkdir()
+            reference = {'fields': [{'field_name': 'observations', 'values': [
+                {'value': 'Expected effect', 'evidence': [{'quote': 'Evidence.', 'page_start': 1, 'page_end': 1}]}]}]}
+            for sid in ('A1', 'A8'):
+                (references/f'{sid}-human-reference.json').write_text(json.dumps(reference))
+            articles = load_articles(root/'review-inputs', references, json.loads((root/'schema.json').read_text()))
+            partial, complete = articles
+            self.assertEqual(partial['records']['L'], [])
+            self.assertEqual(partial['records']['H'][0]['record']['value'], 'Expected effect')
+            self.assertEqual(partial['field_summary'][0][1], 'extração parcial')
+            self.assertIn('Falhas na extração: 1/1', partial['field_summary'][0][-1])
+            self.assertEqual(complete['records']['L'][0]['record']['value'], 'Observed effect')
+            self.assertEqual(complete['field_summary'][0][1], 'extracted')
 
     def test_article_gate_prevents_starting_the_next_article(self):
         with tempfile.TemporaryDirectory() as directory:

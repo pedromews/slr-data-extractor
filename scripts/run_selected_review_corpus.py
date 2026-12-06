@@ -17,6 +17,7 @@ from slr_data_extraction.cleanup import GROUP_PROMPT, original_node, group_reque
 from slr_data_extraction.chunking.evidence_segments import build_catalog
 from slr_data_extraction.definitions.result_definition import FieldExtraction
 from slr_data_extraction.execution.audit import write_json
+from slr_data_extraction.execution.json_response import PARSER_VERSION
 from slr_data_extraction.execution.cli import code_hash
 from slr_data_extraction.validation.evidence_validation import validate_field
 from run_batch_field import consolidate
@@ -57,13 +58,42 @@ def batch_chunks(items):
     return batches
 
 
-def export_complete_articles(root, pipeline, articles):
+def export_processed_articles(root, pipeline, articles):
+    exported = {}
     for sid, article in articles.items():
         paths = [root/'fields'/sid/field.name/'field-result.json' for field in pipeline.review.fields]
-        if all(path.exists() and load(path.parent/'report.json').get('phase') == 'finished'
-               and load(path.parent/'report.json')['extraction_complete'] for path in paths):
-            result = pipeline.result(article, [FieldExtraction.model_validate(load(path)) for path in paths])
-            write_json(root/f'{sid}-result.json', result.model_dump())
+        if not all(path.exists() and load(path.parent/'report.json').get('phase') == 'finished'
+                   for path in paths):
+            continue
+        reports = {path.parent.name: load(path.parent/'report.json') for path in paths}
+        result = pipeline.result(article, [FieldExtraction.model_validate(load(path)) for path in paths])
+        fields = {}
+        for field in result.fields:
+            report = reports[field.field_name]
+            fields[field.field_name] = {
+                'extraction_complete': report['extraction_complete'],
+                'extraction_batches': report['extraction_batches'],
+                'extraction_failures': len(report['failures']),
+                'review_failures': report['review_failures'],
+                'deduplication_failures': report['consolidation_failures'],
+                'values': len(field.values),
+                'failed_batches': [{key: failure.get(key) for key in ('batch', 'call_id', 'status', 'error')}
+                                   for failure in report['failures']]}
+        complete = all(field['extraction_complete'] for field in fields.values())
+        cleanup_complete = all(not field['review_failures'] and not field['deduplication_failures']
+                               for field in fields.values())
+        processing = {'study_id': sid, 'extraction_complete': complete, 'cleanup_complete': cleanup_complete,
+                      'status': ('partial_extraction' if not complete else
+                                 'completed' if cleanup_complete else 'completed_with_cleanup_failures'),
+                      'fields': fields}
+        write_json(root/f'{sid}-result.json', result.model_dump())
+        write_json(root/f'{sid}-processing-status.json', processing)
+        review = root/'review-inputs'
+        review.mkdir(exist_ok=True)
+        write_json(review/f'{sid}-pipeline-output.json', result.model_dump())
+        write_json(review/f'{sid}-processing-status.json', processing)
+        exported[sid] = processing
+    return exported
 
 
 def main():
@@ -96,9 +126,10 @@ def main():
         shutil.copytree(ROOT/'src', root/'snapshot/src', ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(ROOT/'scripts', root/'snapshot/scripts', ignore=shutil.ignore_patterns('__pycache__'))
         state = {'status': 'prepared', 'created_at': datetime.now(timezone.utc).isoformat(),
-                 'protocol': 'selected-review-corpus-v4', 'studies': args.studies, 'chunks_per_request': 2, 'fields': {},
+                 'protocol': 'selected-review-corpus-v5', 'studies': args.studies, 'chunks_per_request': 2, 'fields': {},
                  'context_policy': CONTEXT_POLICY, 'review_prompt_id': REVIEW_PROMPT_ID,
                  'deduplication_prompt_id': 'deduplication-v1',
+                 'extraction_parser': PARSER_VERSION, 'export_policy': 'processed-fields-with-explicit-failures-v1',
                  'source_sha256': code_hash(),
                  'scripts': {name: digest(ROOT/'scripts'/name) for name in (
                      'run_selected_review_corpus.py', 'run_cleanup_pilots.py', 'run_reviewer_prompt_pilots.py',
@@ -106,12 +137,12 @@ def main():
                  'identity': {str(path.relative_to(root)): digest(path) for path in (
                      root/'config.json', root/'schema.json', root/'prompts.json', root/'context-policy.json',
                      *sorted((root/'inputs').glob('*.json')))},
-                 'policy': 'Full-corpus validation failures use retention fallbacks; pilot circuit breaker disabled. Distinct-concept extraction prompt; two original chunks per extraction request; frozen generic concise review (option 2; reviewer-v1) on up to five relevant/diverse source spans with exact token-budget packing; grouping up to 10 with two cross rounds. Full original evidence is retained. No retries or repairs; failed/uncertain reviews retain values. Process complete articles in frozen study order, with SE tasks first within each article.'}
+                 'policy': 'Extraction accepts one intact JSON object inside eligible wrappers without content repair; other stages keep strict JSON parsing. Export all processed article fields with explicit extraction/cleanup failure sidecars, including partial extraction. Full-corpus validation failures use retention fallbacks; pilot circuit breaker disabled. Distinct-concept extraction prompt; two original chunks per extraction request; frozen generic concise review (option 2; reviewer-v1) on up to five relevant/diverse source spans with exact token-budget packing; grouping up to 10 with two cross rounds. Full original evidence is retained. No retries or repairs; failed/uncertain reviews retain values. Process complete articles in frozen study order, with SE tasks first within each article.'}
         write_json(root/'manifest.json', state)
     state = load(root/'manifest.json')
     if args.stop_after_article and args.stop_after_article not in state['studies']:
         parser.error('The inspection article must be included in the frozen study list')
-    assert state['protocol'] == 'selected-review-corpus-v4', 'Use the matching runner for a frozen run'
+    assert state['protocol'] == 'selected-review-corpus-v5', 'Use the matching runner for a frozen run'
     assert state['source_sha256'] == code_hash(), 'Source changed'
     for name, expected in state['scripts'].items():
         assert digest(ROOT/'scripts'/name) == expected, 'Runner changed'
@@ -144,7 +175,7 @@ def main():
         state.update(status='running', server=verify_server(config, args.server_log_dir))
         write_json(root/'manifest.json', state)
         with httpx.Client(timeout=60, trust_env=False) as http, OpenAI(base_url=config['base_url'], api_key='EMPTY', timeout=180, max_retries=0) as client:
-            calls = Calls(root, config, http, client, consecutive_failure_limit=None)
+            calls = Calls(root, config, http, client, consecutive_failure_limit=None, allow_extraction_wrappers=True)
             def invoke(request, validator, purpose):
                 remaining()
                 return calls.invoke(request, validator, purpose)
@@ -173,7 +204,7 @@ def main():
                         print('Extract', sid, field.name, index, len(batches[sid]), outcome['status'], flush=True)
                     exact, provenance = consolidate(field.name, results)
                     write_json(directory/'extracted.json', exact.model_dump())
-                    report = {'phase': 'extracted', 'extraction_complete': not failures, 'failures': failures, 'values_extracted': len(exact.values), 'batch_provenance': provenance}
+                    report = {'phase': 'extracted', 'extraction_complete': not failures, 'extraction_batches': len(batches[sid]), 'failures': failures, 'values_extracted': len(exact.values), 'batch_provenance': provenance}
                     write_json(report_path, report)
                     ready = [(sid, field)]
                     for review_sid, review_field in ready:
@@ -220,8 +251,8 @@ def main():
                         report.update(phase='finished', review_failures=sum(row['status'] != 'completed' for row in ledger.values()), values_after_review=len(kept), values_after_consolidation=len(merged), consolidation_failures=sum(event['status'] != 'completed' for event in events))
                         write_json(dest/'report.json', report)
                         state['fields'][f'{review_sid}/{review_field.name}'] = report
+                        state['articles'] = export_processed_articles(root, pipeline, articles)
                         write_json(root/'manifest.json', state)
-                        export_complete_articles(root, pipeline, articles)
                         print('Finished field', review_sid, review_field.name, report, flush=True)
                         if args.stop_after_article == review_sid and all(
                                 state['fields'].get(f'{review_sid}/{f.name}', {}).get('phase') == 'finished'
@@ -235,7 +266,7 @@ def main():
                 state.update(status='interrupted_or_failed', error=str(exc))
                 raise
             finally:
-                export_complete_articles(root, pipeline, articles)
+                state['articles'] = export_processed_articles(root, pipeline, articles)
                 state['updated_at'] = datetime.now(timezone.utc).isoformat()
                 write_json(root/'manifest.json', state)
                 print('Run:', state['status'], flush=True)

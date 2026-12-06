@@ -33,10 +33,11 @@ class CallLimit(Exception):pass
 
 
 class Calls:
-    def __init__(self,root,config,http,client,limit=None):
+    def __init__(self,root,config,http,client,limit=None,*,consecutive_failure_limit=3):
         self.root,self.config,self.http,self.client=root,config,http,client
         self.limit,self.new_calls=limit,0
         self.consecutive_failures=0
+        self.consecutive_failure_limit=consecutive_failure_limit
 
     def invoke(self,request,validator,purpose):
         key=hashlib.sha256(json.dumps(request,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -84,7 +85,7 @@ class Calls:
             record['elapsed_seconds']=time.perf_counter()-start
             write_json(directory/'status.json',record)
         self.consecutive_failures=self.consecutive_failures+1 if record['status']=='failed' else 0
-        if self.consecutive_failures>=3:
+        if self.consecutive_failure_limit is not None and self.consecutive_failures>=self.consecutive_failure_limit:
             raise RuntimeError('Three consecutive failed cleanup calls; stopped before spending more generation')
         return record
 

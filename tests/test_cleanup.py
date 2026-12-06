@@ -114,6 +114,29 @@ class CleanupTests(unittest.TestCase):
             self.assertEqual(first['status'],'overflow');self.assertEqual(second['call_id'],first['call_id'])
             calls.client.chat.completions.with_raw_response.create.assert_not_called()
 
+    def test_full_corpus_records_consecutive_failures_without_pilot_stop(self):
+        from types import SimpleNamespace
+        response = SimpleNamespace(choices=[SimpleNamespace(finish_reason='stop',
+            message=SimpleNamespace(refusal=None, model_dump=lambda: {'content': '{}'}))], usage=None)
+        client = Mock()
+        client.chat.completions.with_raw_response.create.return_value.text = '{}'
+        client.chat.completions.with_raw_response.create.return_value.parse.return_value = response
+        def reject(data):
+            raise ValueError('Invalid response shape')
+        for stop_limit in (3, None):
+            with self.subTest(stop_limit=stop_limit), tempfile.TemporaryDirectory() as tmp:
+                calls = runner.Calls(Path(tmp), dict(self.config, enable_thinking=False), None, client,
+                                     consecutive_failure_limit=stop_limit)
+                with patch.object(runner, 'token_budget', return_value={'fits': True}):
+                    for index in range(5):
+                        request = {'model': 'test', 'messages': [{'role': 'user', 'content': str(index)}], 'max_tokens': 10}
+                        if stop_limit == 3 and index == 2:
+                            with self.assertRaisesRegex(RuntimeError, 'consecutive'):
+                                calls.invoke(request, reject, 'review')
+                            break
+                        self.assertEqual(calls.invoke(request, reject, 'review')['status'], 'failed')
+                self.assertEqual(len(list(Path(tmp).glob('calls/*/status.json'))), 3 if stop_limit == 3 else 5)
+
     def test_diagnostics_separate_source_coverage_from_semantic_scores(self):
         nodes=[node('a','Gender'),node('b','Race')]
         labels={'items':{'a':{'correctness':'correto','reference_ids':['H1'],'duplicate_ids':[]},

@@ -37,16 +37,17 @@ STUDIES = tuple(f'A{i}' for i in range(1, 11))
 
 
 SUPPORTED_PROFILES = {
-    'Qwen/Qwen3-14B-AWQ': True,
-    'hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4': False,
+    'Qwen/Qwen3-14B-AWQ': (True, False),
+    'hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4': (False, False),
+    'Ichigo2899/mistralai-Mistral-Nemo-Instruct-2407-AWQ': (False, True),
 }
 
 
 def validate_model_profile(config):
     expected = SUPPORTED_PROFILES.get(config['model_id'])
-    if (expected is None or config.get('enable_thinking', False) is not expected
-            or config.get('constrained_generation', False)):
-        raise ValueError('Use the configured unconstrained Qwen thinking or Llama direct-generation profile')
+    if (expected is None or config.get('enable_thinking', False) is not expected[0]
+            or config.get('constrained_generation', False) is not expected[1]):
+        raise ValueError('Use the configured Qwen thinking, Llama direct, or constrained Mistral profile')
 
 
 def batch_chunks(items):
@@ -95,7 +96,7 @@ def main():
         shutil.copytree(ROOT/'src', root/'snapshot/src', ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(ROOT/'scripts', root/'snapshot/scripts', ignore=shutil.ignore_patterns('__pycache__'))
         state = {'status': 'prepared', 'created_at': datetime.now(timezone.utc).isoformat(),
-                 'protocol': 'selected-review-corpus-v3', 'studies': args.studies, 'chunks_per_request': 2, 'fields': {},
+                 'protocol': 'selected-review-corpus-v4', 'studies': args.studies, 'chunks_per_request': 2, 'fields': {},
                  'context_policy': CONTEXT_POLICY, 'review_prompt_id': REVIEW_PROMPT_ID,
                  'deduplication_prompt_id': 'deduplication-v1',
                  'source_sha256': code_hash(),
@@ -105,12 +106,12 @@ def main():
                  'identity': {str(path.relative_to(root)): digest(path) for path in (
                      root/'config.json', root/'schema.json', root/'prompts.json', root/'context-policy.json',
                      *sorted((root/'inputs').glob('*.json')))},
-                 'policy': 'Distinct-concept extraction prompt; two original chunks per extraction request; frozen generic concise review (option 2; reviewer-v1) on up to five relevant/diverse source spans with exact token-budget packing; grouping up to 10 with two cross rounds. Full original evidence is retained. No retries or repairs; failed/uncertain reviews retain values. Process complete articles in frozen study order, with SE tasks first within each article.'}
+                 'policy': 'Full-corpus validation failures use retention fallbacks; pilot circuit breaker disabled. Distinct-concept extraction prompt; two original chunks per extraction request; frozen generic concise review (option 2; reviewer-v1) on up to five relevant/diverse source spans with exact token-budget packing; grouping up to 10 with two cross rounds. Full original evidence is retained. No retries or repairs; failed/uncertain reviews retain values. Process complete articles in frozen study order, with SE tasks first within each article.'}
         write_json(root/'manifest.json', state)
     state = load(root/'manifest.json')
     if args.stop_after_article and args.stop_after_article not in state['studies']:
         parser.error('The inspection article must be included in the frozen study list')
-    assert state['protocol'] == 'selected-review-corpus-v3', 'Use the matching runner for a frozen run'
+    assert state['protocol'] == 'selected-review-corpus-v4', 'Use the matching runner for a frozen run'
     assert state['source_sha256'] == code_hash(), 'Source changed'
     for name, expected in state['scripts'].items():
         assert digest(ROOT/'scripts'/name) == expected, 'Runner changed'
@@ -143,7 +144,7 @@ def main():
         state.update(status='running', server=verify_server(config, args.server_log_dir))
         write_json(root/'manifest.json', state)
         with httpx.Client(timeout=60, trust_env=False) as http, OpenAI(base_url=config['base_url'], api_key='EMPTY', timeout=180, max_retries=0) as client:
-            calls = Calls(root, config, http, client)
+            calls = Calls(root, config, http, client, consecutive_failure_limit=None)
             def invoke(request, validator, purpose):
                 remaining()
                 return calls.invoke(request, validator, purpose)

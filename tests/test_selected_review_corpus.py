@@ -12,7 +12,7 @@ from slr_data_extraction.pilots import PilotPipeline
 
 
 class SelectedReviewCorpusTests(unittest.TestCase):
-    def run_example(self, base, fits=True, review_decision='retain', stop_after_article=None, resume_after_check=False, config_name='qwen3-14b-awq-combined-12k.json'):
+    def run_example(self, base, fits=True, review_decision='retain', stop_after_article=None, resume_after_check=False, config_name='qwen3-14b-awq-combined-12k.json', review_failure=False):
         corpus, target = base/'corpus', base/'run'
         corpus.mkdir()
         config_path = ROOT/'config/models'/config_name
@@ -29,7 +29,7 @@ class SelectedReviewCorpusTests(unittest.TestCase):
             (corpus/f'{sid}-chunks.json').write_text(json.dumps([runner.asdict(c) for c in chunks]))
         purposes = []
         class FakeCalls:
-            def __init__(self, *args): pass
+            def __init__(self, *args, **kwargs): pass
             def invoke(self, request, validator, purpose):
                 purposes.append(purpose)
                 if request['model'] != config['model_id'] or request['max_tokens'] != config['max_tokens']:
@@ -42,6 +42,8 @@ class SelectedReviewCorpusTests(unittest.TestCase):
                         {'value': 'Observed effect', 'evidence_ids': ['chunk-0001-e001']}]}
                     result = validator(value)
                 elif purpose.startswith('review:'):
+                    if review_failure:
+                        return {'status': 'failed', 'call_id': purpose, 'error': 'Invalid response shape'}
                     payload = json.loads(request['messages'][1]['content'])
                     if 'cited_evidence' in payload or len(payload['source_context']) != 1:
                         raise AssertionError('Review must use the selected source context')
@@ -77,7 +79,7 @@ class SelectedReviewCorpusTests(unittest.TestCase):
             root, purposes = self.run_example(Path(directory))
             manifest = json.loads((root/'manifest.json').read_text())
             self.assertEqual(manifest['status'], 'completed')
-            self.assertEqual(manifest['protocol'], 'selected-review-corpus-v3')
+            self.assertEqual(manifest['protocol'], 'selected-review-corpus-v4')
             self.assertEqual(manifest['review_prompt_id'], 'reviewer-v1')
             self.assertEqual(manifest['deduplication_prompt_id'], 'deduplication-v1')
             prompts = json.loads((root/'prompts.json').read_text())
@@ -112,11 +114,25 @@ class SelectedReviewCorpusTests(unittest.TestCase):
         llama = {'model_id': 'hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4'}
         runner.validate_model_profile(qwen)
         runner.validate_model_profile(llama)
+        mistral = {'model_id': 'Ichigo2899/mistralai-Mistral-Nemo-Instruct-2407-AWQ', 'constrained_generation': True}
+        runner.validate_model_profile(mistral)
         for config in (dict(qwen, enable_thinking=False), dict(llama, enable_thinking=True),
                        dict(qwen, constrained_generation=True), dict(llama, constrained_generation=True),
-                       {'model_id': 'unsupported'}, dict(llama, enable_thinking=0)):
+                       {'model_id': 'unsupported'}, dict(llama, enable_thinking=0),
+                       dict(mistral, constrained_generation=False), dict(mistral, enable_thinking=True)):
             with self.subTest(config=config), self.assertRaisesRegex(ValueError, 'profile'):
                 runner.validate_model_profile(config)
+
+    def test_failed_reviews_preserve_values_and_allow_the_next_article(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, purposes = self.run_example(Path(directory), review_failure=True)
+            manifest = json.loads((root/'manifest.json').read_text())
+            self.assertEqual(manifest['status'], 'completed_with_errors')
+            self.assertEqual(sum(p.startswith('review:') for p in purposes), 2)
+            for sid in ('A1', 'A8'):
+                result = json.loads((root/f'{sid}-result.json').read_text())
+                self.assertEqual(len(result['fields'][0]['values']), 1)
+                self.assertEqual(manifest['fields'][sid+'/observations']['review_failures'], 1)
 
     def test_article_gate_prevents_starting_the_next_article(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -92,3 +92,10 @@ Use a new run directory. Existing v2 experiments, including the stopped A3 run, 
 The combined runner also accepts `config/models/llama-3.1-8b-awq.json`: the pinned Hugging Quants Llama 3.1-8B AWQ checkpoint, bfloat16, 8,192 context tokens, 2,048 generated tokens, temperature zero, seed 42, unconstrained direct generation. Qwen still requires thinking enabled; Llama does not use thinking mode. The extraction instructions, two-chunk batching, reviewer-v1, evidence selection, deduplication-v1, and failure/retention policies are unchanged. Each new run records its own configuration, code snapshot, and helper hashes. Older Qwen runs retain their frozen runner hashes and must use their matching source snapshots for any continuation.
 
 Use a new directory and pass the Llama configuration to both the server launcher and `run_selected_review_corpus.py`. Check all extraction request token budgets with Llama's tokenizer before generation. Run all ten articles without an article-inspection gate; preserve failures without automatic retries or response repair.
+
+
+## Full-corpus failure retention and Mistral support (2026-12-06)
+
+New combined runs use `selected-review-corpus-v4`. The diagnostic helper retains its default stop after three consecutive validation failures. Full-corpus execution disables this pilot circuit breaker, records failures, and applies the existing candidate-retention fallback so malformed reviewer responses do not stop later articles. Requests, validators, frozen prompts, model settings, context selection, and deduplication are unchanged. No automatic call retries or response repair are introduced.
+
+The runner accepts the pinned bfloat16 Mistral NeMo compact-JSON profile as well as the existing Qwen and Llama profiles. Extraction uses its existing corrected constrained-decoding schema; reviewer and grouping requests retain their frozen unconstrained builders. Earlier experiments remain unchanged. User-authorized full-article reruns use separate directories with parent-attempt records, and persistent errors are reported rather than silently repaired or retried indefinitely.
